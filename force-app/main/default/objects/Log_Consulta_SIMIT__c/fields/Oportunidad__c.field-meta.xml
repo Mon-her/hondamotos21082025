@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Oportunidad__c</fullName>
+    <description>Almacenar recordId de la oportunidad con la que se consulta en SIMIT.</description>
+    <label>RecordId Oportunidad</label>
+    <referenceTo>Opportunity</referenceTo>
+    <relationshipLabel>Log Consultas SIMIT</relationshipLabel>
+    <relationshipName>Log_Consultas_SIMIT</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

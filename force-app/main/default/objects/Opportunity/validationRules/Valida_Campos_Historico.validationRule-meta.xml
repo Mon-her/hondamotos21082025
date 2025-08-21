@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valida_Campos_Historico</fullName>
+    <active>true</active>
+    <description>Se encarga de validar los campos de la sección Histórico de la oportunidad</description>
+    <errorConditionFormula>AND( $User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, $User.Username&lt;&gt;&quot;eulchate@fanalca.com&quot; , $Profile.Name &lt;&gt; &quot;Asistentes service autos&quot;,$User.Username&lt;&gt;&quot;mfbautista@fanalca.com&quot;, $Profile.Name &lt;&gt; &quot;Administrador del sistema autos&quot;,!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id), TEXT(StageName)=&quot;PU&quot;, $Profile.Name &lt;&gt; &quot;Asesor de ventas Distribuidores&quot;,OR(
+ISBLANK(Vehiculo_Anterior_MarcaLineaModelo__c),
+ISBLANK(TEXT(Posee_vehiculo_de_otra_marca__c)),
+ISBLANK(TEXT(Es_un_HONDA_adicional__c)),
+ISBLANK(MarcaLineaModelo__c),
+ISBLANK(MarcaLineaModelo1__c),
+ISBLANK(Linea_Modelo__c),
+ISBLANK(TEXT(Otra_Marca_Considero_Opcion_1__c)),
+ISBLANK(TEXT(Otra_Marca_Considero_Opcion_2__c)),
+ISBLANK(Linea_Modelo_Marca_Considero_1__c),
+ISBLANK(Linea_Modelo_Marca_Considero_2__c)         
+)
+)</errorConditionFormula>
+    <errorMessage>Favor validar los campos de la sección Histórico, todos deben ser rellenados, en caso de no aplicar alguno favor escribir N/A o escoger la opción N/A.</errorMessage>
+</ValidationRule>

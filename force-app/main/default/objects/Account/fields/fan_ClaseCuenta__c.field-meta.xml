@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>fan_ClaseCuenta__c</fullName>
+    <label>Clase de la cuenta</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Honda Dream</fullName>
+                <default>false</default>
+                <label>Honda Dream</label>
+            </value>
+            <value>
+                <fullName>Concesionario</fullName>
+                <default>false</default>
+                <label>Concesionario</label>
+            </value>
+            <value>
+                <fullName>Distribuidor</fullName>
+                <default>false</default>
+                <label>Distribuidor</label>
+            </value>
+            <value>
+                <fullName>Accesorios</fullName>
+                <default>false</default>
+                <label>Accesorios</label>
+            </value>
+            <value>
+                <fullName>Lubricantes</fullName>
+                <default>false</default>
+                <label>Lubricantes</label>
+            </value>
+            <value>
+                <fullName>Aseguradora</fullName>
+                <default>false</default>
+                <label>Aseguradora</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

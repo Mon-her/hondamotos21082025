@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valida_FuenteProspec_AsesDistribuid</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(!contains($Setup.ReasignacionMasiva__c.Id_Usuario__c,$User.Id),TEXT( AccountSource )=&quot;No Disponible&quot;,  $Profile.Name &lt;&gt; &quot;Asesor de ventas Distribuidores&quot;)</errorConditionFormula>
+    <errorDisplayField>AccountSource</errorDisplayField>
+    <errorMessage>No tiene permitido usar este valor.</errorMessage>
+</ValidationRule>

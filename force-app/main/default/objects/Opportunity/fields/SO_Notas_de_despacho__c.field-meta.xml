@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SO_Notas_de_despacho__c</fullName>
+    <description>Notas para el area de autos donde se consignan notas informativas del despacho</description>
+    <inlineHelpText>Notas para el area de autos donde se consignan notas informativas del despacho</inlineHelpText>
+    <label>Notas de despacho</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>TextArea</type>
+</CustomField>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Convenio__c</fullName>
+    <label>Convenio</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Empresarial</fullName>
+                <default>false</default>
+                <label>Convenio Empresarial</label>
+            </value>
+            <value>
+                <fullName>Sin Convenio</fullName>
+                <default>true</default>
+                <label>Sin Convenio</label>
+            </value>
+            <value>
+                <fullName>Bavaria</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bavaria</label>
+            </value>
+            <value>
+                <fullName>Nutresa</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Nutresa</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

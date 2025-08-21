@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cuenta_Clave__c</fullName>
+    <defaultValue>&quot;NO&quot;</defaultValue>
+    <description>Cuenta Clave son las cuentas que no deben ser modificadas porque impactan informacion sensible en los entornos integrados, por ejemplo Fanalca S.A.</description>
+    <inlineHelpText>Cuenta Clave son las cuentas que no deben ser modificadas porque impactan informacion sensible en los entornos integrados, por ejemplo Fanalca S.A.</inlineHelpText>
+    <label>Cuenta Clave</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SI</fullName>
+                <default>false</default>
+                <label>SI</label>
+            </value>
+            <value>
+                <fullName>NO</fullName>
+                <default>false</default>
+                <label>NO</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

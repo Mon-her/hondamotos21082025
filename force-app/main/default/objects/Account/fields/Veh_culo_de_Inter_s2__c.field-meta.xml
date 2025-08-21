@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Veh_culo_de_Inter_s2__c</fullName>
+    <label>Vehículo de Interés</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CITY LX 4D 2024</fullName>
+                <default>false</default>
+                <label>CITY LX 4D 2024</label>
+            </value>
+            <value>
+                <fullName>CITY EXL 4D 2024</fullName>
+                <default>false</default>
+                <label>CITY EXL 4D 2024</label>
+            </value>
+            <value>
+                <fullName>CITY LX 5D 2024</fullName>
+                <default>false</default>
+                <label>CITY LX 5D 2024</label>
+            </value>
+            <value>
+                <fullName>CITY LX 5D PRO 2024</fullName>
+                <default>false</default>
+                <label>CITY LX 5D PRO 2024</label>
+            </value>
+            <value>
+                <fullName>CITY EXL CVT 5D 2024</fullName>
+                <default>false</default>
+                <label>CITY EXL CVT 5D 2024</label>
+            </value>
+            <value>
+                <fullName>HRV LX 2WD (X-TYLE)  2024</fullName>
+                <default>false</default>
+                <label>HRV LX 2WD (X-TYLE)  2024</label>
+            </value>
+            <value>
+                <fullName>HRV LX 2WD XTYLE PRO  2024</fullName>
+                <default>false</default>
+                <label>HRV LX 2WD XTYLE PRO  2024</label>
+            </value>
+            <value>
+                <fullName>HRV LX 2WD (X-TYLE)  2025</fullName>
+                <default>false</default>
+                <label>HRV LX 2WD (X-TYLE)  2025</label>
+            </value>
+            <value>
+                <fullName>HRV EXL PRESTIGE 2WD 2024</fullName>
+                <default>false</default>
+                <label>HRV EXL PRESTIGE 2WD 2024</label>
+            </value>
+            <value>
+                <fullName>HRV EXL PRESTIGE 2WD 2025</fullName>
+                <default>false</default>
+                <label>HRV EXL PRESTIGE 2WD 2025</label>
+            </value>
+            <value>
+                <fullName>ZR-V X-TYLE 2WD 2024</fullName>
+                <default>false</default>
+                <label>ZR-V X-TYLE 2WD 2024</label>
+            </value>
+            <value>
+                <fullName>ZR-V TOURING 2WD 2024</fullName>
+                <default>false</default>
+                <label>ZR-V TOURING 2WD 2024</label>
+            </value>
+            <value>
+                <fullName>ZR-V TOURING 2WD 2025</fullName>
+                <default>false</default>
+                <label>ZR-V TOURING 2WD 2025</label>
+            </value>
+            <value>
+                <fullName>CR-V X-TYLE LX 2WD 2024</fullName>
+                <default>false</default>
+                <label>CR-V X-TYLE LX 2WD 2024</label>
+            </value>
+            <value>
+                <fullName>CR-V EX 1.5T 2WD CVT 2024</fullName>
+                <default>false</default>
+                <label>CR-V EX 1.5T 2WD CVT 2024</label>
+            </value>
+            <value>
+                <fullName>CR-V EX 1.5T 2WD CVT 2025</fullName>
+                <default>false</default>
+                <label>CR-V EX 1.5T 2WD CVT 2025</label>
+            </value>
+            <value>
+                <fullName>CR-V EXL 1.5T 4WD CVT 2025</fullName>
+                <default>false</default>
+                <label>CR-V EXL 1.5T 4WD CVT 2025</label>
+            </value>
+            <value>
+                <fullName>PILOT ELITE AWD  2025</fullName>
+                <default>false</default>
+                <label>PILOT ELITE AWD  2025</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

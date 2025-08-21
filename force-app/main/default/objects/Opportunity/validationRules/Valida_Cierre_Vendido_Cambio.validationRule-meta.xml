@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valida_Cierre_Vendido_Cambio</fullName>
+    <active>false</active>
+    <description>Valida que una oportunidad marcada vendida no se le pueda modificar la etapa.</description>
+    <errorConditionFormula>AND(ISCHANGED( StageName ), TEXT(PRIORVALUE(StageName))=&quot;Vendida&quot;, $Profile.Name &lt;&gt; &quot;Integraciones&quot;)</errorConditionFormula>
+    <errorMessage>No se puede alterar la etapa de una oportunidad vendida.</errorMessage>
+</ValidationRule>

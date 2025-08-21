@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Motivo_de_Perdida_de_Oportunidad__c</fullName>
+    <label>Motivo de oportunidad perdida</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Compró otra marca</fullName>
+                <default>false</default>
+                <label>Compró otra marca</label>
+            </value>
+            <value>
+                <fullName>Compró Honda en otro punto de venta/ Distribuidor</fullName>
+                <default>false</default>
+                <label>Compró Honda en otro punto de venta/ Distribuidor</label>
+            </value>
+            <value>
+                <fullName>Compro usada</fullName>
+                <default>false</default>
+                <label>Compro usada</label>
+            </value>
+            <value>
+                <fullName>Cupo aprobado insuficiente</fullName>
+                <default>false</default>
+                <label>Cupo aprobado insuficiente</label>
+            </value>
+            <value>
+                <fullName>Diseño</fullName>
+                <default>false</default>
+                <label>Diseño</label>
+            </value>
+            <value>
+                <fullName>El competidor es más económico</fullName>
+                <default>false</default>
+                <label>El competidor es más económico</label>
+            </value>
+            <value>
+                <fullName>Nunca se logró comunicación</fullName>
+                <default>false</default>
+                <label>Nunca se logró comunicación</label>
+            </value>
+            <value>
+                <fullName>Incidente técnico</fullName>
+                <default>false</default>
+                <label>Incidente técnico(fallas del sistema)</label>
+            </value>
+            <value>
+                <fullName>No se logró más contacto con el cliente</fullName>
+                <default>false</default>
+                <label>No se logró más contacto con el cliente</label>
+            </value>
+            <value>
+                <fullName>Realizó otra inversión</fullName>
+                <default>false</default>
+                <label>Realizó otra inversión</label>
+            </value>
+            <value>
+                <fullName>Reportado OFAC (Clinton)</fullName>
+                <default>false</default>
+                <label>Reportado OFAC (Clinton)</label>
+            </value>
+            <value>
+                <fullName>No cumple requisitos financiación</fullName>
+                <default>false</default>
+                <label>No cumple requisitos financiación</label>
+            </value>
+            <value>
+                <fullName>Valor de la cuota mensual alta</fullName>
+                <default>false</default>
+                <label>Valor de la cuota mensual alta</label>
+            </value>
+            <value>
+                <fullName>No interesado en comprar por el momento</fullName>
+                <default>false</default>
+                <label>No interesado en comprar por el momento</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

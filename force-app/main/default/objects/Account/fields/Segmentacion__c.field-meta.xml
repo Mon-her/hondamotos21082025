@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Segmentacion__c</fullName>
+    <label>Segmentación NO USAR</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Prospecto</fullName>
+                <default>true</default>
+                <label>Prospecto</label>
+            </value>
+            <value>
+                <fullName>En garantía</fullName>
+                <default>false</default>
+                <label>En garantía</label>
+            </value>
+            <value>
+                <fullName>Potencial</fullName>
+                <default>false</default>
+                <label>Potencial</label>
+            </value>
+            <value>
+                <fullName>Antiguo</fullName>
+                <default>false</default>
+                <label>Antiguo</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

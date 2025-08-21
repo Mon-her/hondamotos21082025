@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SO_Puntuacion__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( TEXT( StageName )  =  &quot;Vendida&quot; || TEXT( StageName )  =  &quot;PU&quot;,100,
+
+IF ( TEXT( StageName ) &lt;&gt; &quot;Perdida&quot;,
+IF( Amount &lt; 1 ||ISBLANK(Amount) ,0,10) +
+IF (text(StageName )=&quot;-P3&quot; || (text(StageName )=&quot;P3&quot;),15, IF(text(StageName )=&quot;-P2&quot; || (text(StageName )=&quot;P2&quot;),10,IF ( text(StageName )=&quot;-P1&quot; || (text(StageName )=&quot;P1&quot;),5,0)))+
+IF (CloseDate &gt;= TODAY() ,10,0) +
+IF (    SO_Fecha_de_modificacion__c  &lt;= TODAY() &amp;&amp; SO_Fecha_de_modificacion__c &gt;= TODAY()-7,10,0)+
+IF (  Fecha_de_creacion__c &gt;= TODAY()-60 ,5,-15)+
+IF ( AFOG_NoLlamadasSeguimientoCompletadas__c &gt;= 3 ,20,0)+
+IF ( AFOG_NoLlamadasSeguimientoProgramadas__c &gt; 0 ,15,0)+
+IF ( LastActivityDate &lt;  TODAY() -25,0,10)+
+IF ( NOT(ISBLANK( SyncedQuoteId ))  ,10,0),0
+))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Puntuacion</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

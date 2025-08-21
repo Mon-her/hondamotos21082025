@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RentingManagerFilter__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( AND(OR(CreatedBy.ManagerId =  $User.Id,
+           CreatedById = $User.Id,
+           AND(OR(AND(CreatedBy.ManagerId = $User.ManagerId,Owner.Profile.Name!= 
+                      &apos;Gerencias autos&apos;,CreatedBy.ProfileId = &apos;00e3l0000014XUI&apos;),
+                  CreatedById = $User.ManagerId) 
+                ,(CONTAINS( $Profile.Name , &apos;Analista de Mercadeo agencia autos&apos;) || 
+                   CONTAINS( $Profile.Name , &apos;Administrativo autos&apos;))
+               )
+           )
+     , TEXT(Tipo_de_Oportunidad__c)=&quot;Renting&quot; ),1,0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>RentingManagerFilter</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

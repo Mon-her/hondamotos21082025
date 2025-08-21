@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enviar_encuesta__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+ Fecha_ultima_venta_motos__c  =  TODAY() ,&quot;HOY&quot;, IF(
+ Fecha_ultima_venta_motos__c   =   TODAY()-365, &quot;UN AÑO&quot;,IF(
+ Fecha_ultima_venta_motos__c   =   TODAY()-730, &quot;DOS AÑOS&quot;, &quot;NO APLICA&quot;
+)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Enviar encuesta</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

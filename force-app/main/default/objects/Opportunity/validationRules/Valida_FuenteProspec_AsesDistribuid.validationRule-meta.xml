@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valida_FuenteProspec_AsesDistribuid</fullName>
+    <active>true</active>
+    <description>Valida que solo el asesor de ventas distribuidores pueda escoger la opción No Disponible en la fuente de prospección</description>
+    <errorConditionFormula>AND(!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id), TEXT(LeadSource)=&quot;No Disponible&quot;,  $User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, $Profile.Name &lt;&gt; &quot;Asesor de ventas Distribuidores&quot;)</errorConditionFormula>
+    <errorDisplayField>Como_se_entero_del_vehiculo_o_marca__c</errorDisplayField>
+    <errorMessage>No tiene permitido usar este valor.</errorMessage>
+</ValidationRule>

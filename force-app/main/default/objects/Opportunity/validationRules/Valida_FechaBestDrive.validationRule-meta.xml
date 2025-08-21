@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valida_FechaBestDrive</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(AND(!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id), $User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, TEXT(Realizo_Best_Drive__c)=&quot;SI&quot;, Fecha_de_Best_Drive__c = null) , AND(!contains($Setup.ReasignacionMasiva__c.Id_Usuario__c,$User.Id), $User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, TEXT(Realizo_Best_Drive__c)&lt;&gt;&quot;SI&quot;, Fecha_de_Best_Drive__c &lt;&gt; null ))</errorConditionFormula>
+    <errorDisplayField>Fecha_de_Best_Drive__c</errorDisplayField>
+    <errorMessage>No puede marcar fecha de best drive sin haber indicado que lo realizó, ni se puede dejar en blanco la fecha de best drive si ya lo realizó.</errorMessage>
+</ValidationRule>

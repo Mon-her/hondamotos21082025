@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AM_Fuente_Prospeccion__c</fullName>
+    <label>Fuente de prospección</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Actividades comerciales</fullName>
+                <default>false</default>
+                <label>Actividades comerciales</label>
+            </value>
+            <value>
+                <fullName>Cliente de taller</fullName>
+                <default>false</default>
+                <label>Cliente de taller</label>
+            </value>
+            <value>
+                <fullName>Página Web</fullName>
+                <default>false</default>
+                <label>Medios digitales</label>
+            </value>
+            <value>
+                <fullName>Referidos</fullName>
+                <default>false</default>
+                <label>Referidos</label>
+            </value>
+            <value>
+                <fullName>Visita corporativa</fullName>
+                <default>false</default>
+                <label>Visita corporativa</label>
+            </value>
+            <value>
+                <fullName>Medios</fullName>
+                <default>false</default>
+                <label>Medios tradicionales</label>
+            </value>
+            <value>
+                <fullName>Registro histórico</fullName>
+                <default>false</default>
+                <label>Registro histórico</label>
+            </value>
+            <value>
+                <fullName>Cliente creado por Taller</fullName>
+                <default>false</default>
+                <label>Cliente creado por Taller</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
