@@ -1,3 +1,11 @@
+//********************************************************************************
+//*                                  ╔═╗ ┬ ╔╦╗                                   *
+//*                                  ║  ┌┼─║║║                                   *
+//*                                  ╚═╝└┘ ╩ ╩                                   *
+//*                       ╔═╗╔═╗╔╗╔╔═╗╦ ╦╦ ╔╦╗╔═╗╔╗╔╔╦╗╔═╗                       *
+//*                       ║  ║ ║║║║╚═╗║ ║║  ║ ╠═╣║║║ ║ ╚═╗                       *
+//*                       ╚═╝╚═╝╝╚╝╚═╝╚═╝╩═╝╩ ╩ ╩╝╚╝ ╩ ╚═╝                       *
+//* **************************************************************************** *
 public with sharing class BlockObjects {
     // Se define un boleano para evitar que otro disparador ejecute el metodo de bloqueo oportunidad
     public static Boolean ejeInCourse = false;
