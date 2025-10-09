@@ -3,7 +3,7 @@
     <fullName>Valida_FormaDePago_Retoma</fullName>
     <active>true</active>
     <description>Hacer obligatorio los siguientes campos: “Marca retoma”, “Versión retoma” y “Modelo retoma”.</description>
-    <errorConditionFormula>AND($User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, !contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id), RecordType.Name ==&quot;Oportunidad Autos&quot;, TEXT(StageName)=&quot;P4&quot;,
+    <errorConditionFormula>AND($User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, !contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id), RecordType.Name ==&quot;Oportunidad Autos&quot;, TEXT(StageName)=&quot;P4&quot;,
 CONTAINS(TEXT(Forma_de_pago__c), &quot;Retoma&quot;),
  OR(Marca_retoma__c == null,  Version_retoma__c == null,  Modelo_retoma__c == null)
 )</errorConditionFormula>

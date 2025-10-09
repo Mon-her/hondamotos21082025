@@ -1,0 +1,252 @@
+<template>
+    <template  lwc:if={loadingFlag}>
+        <lightning-spinner alternative-text="Loading" size="medium">
+        </lightning-spinner>
+    </template>
+    <template lwc:else>
+        <!--lightning-card title="Seleccione los Productos Requeridos Adicionales que desea eliminar:">
+            <lightning-button 
+                variant="info" 
+                label="Refrescar" 
+                title="Refrescar" 
+                slot="actions"
+                onclick={handleRefresh} 
+                class="slds-m-left_x-small">
+            </lightning-button>        
+            <template if:true={ShowDeleteButtonProducts}>
+                <lightning-button 
+                    variant="destructive"
+                    label="Eliminar productos requeridos seleccionados" 
+                    title="Eliminar productos requeridos seleccionados" 
+                    slot="actions"
+                    onclick={handleDeleteProducts} 
+                    class="slds-m-left_x-small">
+                </lightning-button>
+            </template>        
+            <lightning-tree-grid
+                is-loading={loadingFlag} 
+                aria-label="Productos Requeridos"    
+                key-field="Id"
+                show-row-number-column="false"
+                columns={gridColumnsProducts}
+                data = {gridDataProducts}
+                selected-rows={gridSelectedRowsProducts}
+                onrowselection={handlerowProductSelection}>
+            </lightning-tree-grid>
+            <p slot="footer"></p>
+        </lightning-card-->
+    <template if:false={requiereCotizacionRepuestos}>
+        <lightning-card title="Productos Requeridos" icon-name="standard:product_required">
+                <div class="slds-p-around_medium">
+                    <!-- Work Type Information -->
+                    <template if:true={hasWorkTypeInfo}>
+                        <div class="slds-text-heading_small slds-m-bottom_medium">
+                            Categoría de servicio: {workTypeInfo.workTypeCategoriaServicio} | Tipo de trabajo: {workTypeInfo.workTypeName}
+                        </div>
+                    </template>
+                
+                            
+                    <!-- Products Table -->
+                    <template if:true={hasProducts}>
+                        <lightning-datatable
+                            key-field="id"
+                            data={products}
+                            columns={columnsProductRequired}
+                            hide-checkbox-column
+                            show-row-number-column>
+                        </lightning-datatable>
+                    </template>
+                    
+                    <!-- No Products Message -->
+                    <template if:false={hasProducts}>
+                        <div class="slds-text-align_center slds-p-around_large">
+                            No hay productos requeridos encontrados para este tipo de trabajo.
+                        </div>
+                    </template>
+
+                    
+                    <div slot="footer" style="text-align: right;">
+                        <b>Total Productos Requeridos : </b>
+                        <lightning-formatted-number value={PRGrandTotal} format-style="currency" currency-code="COP">
+
+                        </lightning-formatted-number>
+                    </div>                
+                    
+                </div>
+            </lightning-card>
+    </template>
+    
+        <lightning-card title="Seleccione los tipos de trabajo que desea eliminar:" icon-name="standard:work_type">
+            <!--template if:true={ShowDeleteButton}-->
+                <lightning-button 
+                    variant="destructive" 
+                    label="Eliminar tipos de trabajo seleccionados" 
+                    title="Eliminar tipos de trabajo seleccionados" 
+                    slot="actions"
+                    onclick={handleDelete} 
+                    disabled={disableDeleteTSecundariosButton}
+                    class="slds-m-left_x-small">
+                </lightning-button>
+            <div style="overflow-x: auto;">
+                <lightning-tree-grid
+                    hide-checkbox-column={OcultarElementos}
+                    is-loading={loadingFlag}
+                    aria-label="Tipos de trabajo"    
+                    key-field="Id"
+                    show-row-number-column="false"
+                    columns={gridColumns}
+                    data = {gridData}
+                    selected-rows={gridSelectedRows}
+                    expanded-rows={gridExpandedRows}
+                    onrowselection={handlerowselection}>
+                </lightning-tree-grid>
+            </div>
+            
+            <template if:false={OcultarElementos}>
+                <div slot="footer" style="text-align: right;">
+                    <b>Total Trabajos Adicionales: </b>
+                    <lightning-formatted-number value={GrandTotal} format-style="currency" currency-code="COP">
+    
+                    </lightning-formatted-number>
+                </div>                
+            </template>
+        </lightning-card>
+
+    <template if:false={requiereCotizacionRepuestos}>
+        <lightning-card title="Seleccione los productos adicionales que desea eliminar:" icon-name="standard:product">
+           <lightning-button
+                variant="destructive"
+                label="Eliminar productos adicionales seleccionados"
+                onclick={handleDeleteSelected}
+                disabled={disableDeleteButton}
+                class="slds-m-left_x-small"
+                slot="actions"
+            ></lightning-button>
+            <div style="overflow-x: auto;">
+                <lightning-datatable
+                    key-field="Id"
+                    data={productosAdicionales}
+                    columns={columnsAdicionales}
+                    selected-rows={selectedRowsAdicionales}
+                    onrowselection={handleRowSelectionAdicionales}
+                ></lightning-datatable>
+            </div>
+            
+            <div slot="footer" style="text-align: right;">
+                <b>Total Productos Adicionales : </b>
+                <lightning-formatted-number value={GrandTotalAdicionales} format-style="currency" currency-code="COP">
+
+                </lightning-formatted-number>
+            </div>                
+            
+        </lightning-card>
+    </template>
+        
+    <template if:false={requiereCotizacionRepuestos}>
+        <!-- Summary Totals Card -->
+        <lightning-card title="Resumen de Totales" icon-name="utility:summary">
+            <div class="slds-p-around_medium">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <thead>
+                        <tr class="slds-text-title_caps">
+                            <th scope="col">Concepto</th>
+                            <th scope="col" style="text-align: right;">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Total Productos Requeridos</td>
+                            <td style="text-align: right;">
+                                <lightning-formatted-number 
+                                    value={PRGrandTotal} 
+                                    format-style="currency" 
+                                    currency-code="COP">
+                                </lightning-formatted-number>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Total Trabajos Adicionales</td>
+                            <td style="text-align: right;">
+                                <lightning-formatted-number 
+                                    value={GrandTotal} 
+                                    format-style="currency" 
+                                    currency-code="COP">
+                                </lightning-formatted-number>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Total Productos Adicionales</td>
+                            <td style="text-align: right;">
+                                <lightning-formatted-number 
+                                    value={GrandTotalAdicionales} 
+                                    format-style="currency" 
+                                    currency-code="COP">
+                                </lightning-formatted-number>
+                            </td>
+                        </tr>
+                        <tr class="slds-text-heading_label">
+                            <td><strong>Total General</strong></td>
+                            <td style="text-align: right;">
+                                <lightning-formatted-number 
+                                    value={grandGranTotal} 
+                                    format-style="currency" 
+                                    currency-code="COP">
+                                </lightning-formatted-number>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </lightning-card>
+    </template>
+
+    
+
+        <lightning-card class="slds-m-around_small">
+            <div style="height: 180px;width:30%;">
+              <c-signature-pad
+                enable-name-signing="false"
+                name-input-label="Ingrese su nombre como firma:"
+                enable-signature-drawing="true"
+                pad-label="Por favor ingrese su firma aqui:"
+                stroke-thickness="2"
+                pen-color="black"
+                pad-color="white"
+                font="30px 'Great Vibes'">
+              </c-signature-pad>
+            </div>
+            <div class="slds-m-top_small">
+              <lightning-button
+                variant="success"
+                label="Registrar firma"
+                title="Registrar firma"
+                onclick={saveSignature}
+              ></lightning-button>
+              <lightning-button
+                variant="destructive-text"
+                label="Limpiar"
+                title="Limpiar"
+                onclick={clearSignature}
+                class="slds-m-left_x-small"
+              ></lightning-button>
+            </div>
+            <div slot="footer">
+                <template if:true={ShowBotonAprobar}>
+                    <lightning-button
+                    variant="brand"
+                    label="Aprobar Orden de Trabajo"
+                    title="Aprobar Orden de Trabajo"
+                    onclick={handlerSaveOrder}>
+                    </lightning-button> 
+                </template>
+                &nbsp;
+                <lightning-button
+                variant="destructive"
+                label="No Aprobar"
+                title="No Aprobar"
+                onclick={handlerCancelOrder}>
+                </lightning-button>                           
+            </div>
+        </lightning-card>      
+    </template> 
+</template>

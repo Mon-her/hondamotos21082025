@@ -3,6 +3,7 @@
     <fullName>AM_BIS2__c</fullName>
     <defaultValue>false</defaultValue>
     <description>Campo utilizado en la concatenación de la dirección. Se chequea en caso de que la dirección lleve el indicador BIS en la vía secundaria.</description>
+    <externalId>false</externalId>
     <label>BIS</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

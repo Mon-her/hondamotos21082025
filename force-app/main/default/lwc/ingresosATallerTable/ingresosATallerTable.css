@@ -1,0 +1,8 @@
+.slds-modal {
+    width: 50rem;
+    max-width: 100%;
+}
+
+.slds-modal__container {
+    overflow: visible;
+}

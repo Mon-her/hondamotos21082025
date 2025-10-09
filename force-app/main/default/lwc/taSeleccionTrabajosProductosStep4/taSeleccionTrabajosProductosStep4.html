@@ -1,0 +1,82 @@
+<template>
+    <div class="slds-p-around_medium">
+        <h2 class="slds-text-heading_medium slds-m-bottom_small">Paso 4: Trabajos de campaña</h2>
+
+        <!-- Cabecera opcional -->
+        <template if:true={hasHeader}>
+            <section class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <li><b>Número de Pre OT:</b> {headerData.preOtNumber}</li>
+                        <li><b>Estado de Pre OT:</b> {headerData.preOtStatus}</li>
+                        <li><b>Clase de OT:</b> {headerData.workOrderClass}</li>
+                        <li><b>Categoría de Servicio:</b> {headerData.serviceCategory}</li>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <li><b>Vehículo:</b> {headerData.vehicleName}</li>
+                        <li><b>Línea (Modelo):</b> {headerData.modelLine}</li>
+                        <li><b>Taller:</b> {headerData.tallerName}</li>
+                </div>
+            </section>
+        </template>
+
+        <!-- Selección de vehículo de campaña (si existen varios) -->
+        <template if:true={hasCampaignVehicles}>
+            <div class="slds-grid slds-wrap slds-grid_align-spread slds-m-bottom_small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-right_small">
+                    <lightning-combobox name="campaignVehicle"
+                                        label="Vehículo/Caso de campaña"
+                                        value={selectedCampaignVehicleId}
+                                        options={campaignVehicleOptions}
+                                        placeholder="Seleccione un vehículo/caso de campaña"
+                                        onchange={handleCampaignVehicleChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-text-align_right slds-p-top_x-small">
+                    <lightning-input type="search" value={searchTerm} label="Search"
+                                     placeholder="Buscar por nombre, operación o descripción"
+                                     variant="label-hidden" onchange={onSearchInput}></lightning-input>
+                </div>
+            </div>
+        </template>
+
+        <template if:false={hasCampaignVehicles}>
+            <div class="slds-box slds-theme_alert-texture slds-m-bottom_medium">
+                No se encontraron vehículos/casos de campaña asociados a esta Pre OT.
+            </div>
+        </template>
+
+        <!-- Contadores y toggle -->
+        <div class="slds-grid slds-grid_align-spread slds-p-horizontal_x-small slds-m-bottom_small">
+            <div class="slds-col">
+                <span class="slds-text-title_caps">Seleccionados: {selectedCount}</span>
+            </div>
+            <div class="slds-col slds-text-align_right">
+                <lightning-button label={toggleButtonLabel} onclick={onToggleOnlySelected}></lightning-button>
+            </div>
+        </div>
+
+        <!-- Tabla de trabajos de campaña -->
+        <div class="table-container slds-scrollable_y slds-scrollable_x" role="region" aria-label="Trabajos de campaña">
+            <lightning-datatable key-field="rowKey"
+                                  data={displayRows}
+                                  columns={columns}
+                                  selected-rows={selectedRows}
+                                  onrowselection={onRowSelection}
+                                  min-column-width="120"
+                                  wrap-text-max-lines="3">
+            </lightning-datatable>
+        </div>
+
+        <!-- Botonera -->
+        <div class="slds-grid slds-grid_align-spread slds-m-top_medium">
+            <div class="slds-button-group" role="group">
+                <lightning-button label="Rechazar campañas" title="Registra una tarea rechazando campañas" onclick={handleRejectCampaigns} disabled={disableRejectButton}></lightning-button>
+            </div>
+        </div>
+
+        <!-- Spinner overlay -->
+        <template if:true={isLoading}>
+            <div class="overlay"><lightning-spinner size="medium"></lightning-spinner></div>
+        </template>
+    </div>
+</template>

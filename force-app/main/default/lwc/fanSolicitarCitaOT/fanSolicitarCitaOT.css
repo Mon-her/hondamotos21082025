@@ -1,0 +1,33 @@
+.c-container {
+    border: 1px solid #FFFFFF;
+    margin: 10px 0 20px;
+    background: #FFFFFF;
+    padding: 10px;
+    width: 100%;
+    display: block;
+    height: auto;
+}
+
+.contenedor {
+    border: 1px solid #ffffff;
+    width: 100%;
+    display: block; /* o ninguno, ya que es el comportamiento por defecto */
+}
+
+.header-column {
+    border: 1px solid #ffffff;
+    padding: 0 2rem;
+}
+
+.field-title {
+    font-size: .75rem;
+    line-height: 1.25;
+    color: #54698d;
+    margin-bottom: .25rem;
+}
+
+.item {
+    float: right;
+    margin: 5px;
+    
+}

@@ -6,7 +6,7 @@
 AM_RV_CUE_015</description>
     <errorConditionFormula>AND
 (
-!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id),
+!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id),
    $User.AO_BypassApex__c = false, 
  $ObjectType.AM_Oportunidad__c.Fields.Prueba__c  = &quot;Persona natural&quot;,
 

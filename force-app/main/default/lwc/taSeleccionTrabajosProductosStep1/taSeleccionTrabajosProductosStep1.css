@@ -1,0 +1,22 @@
+/* En el CSS de cada step */
+:host{ display:block; 
+    --row-h: 44px;      /* altura típica de fila */
+    --header-h: 48px;   /* altura aproximada de encabezado */
+    --rows-visible: 10; /* overrideable inline en el wrapper */
+}
+.section-pad{ padding: .75rem; }
+@media (min-width: 768px){ .section-pad{ padding: 1rem 1.25rem; } }
+
+/* Columnas largas: permitir saltos en móvil */
+.force-wrap td, .force-wrap .slds-truncate{ white-space: normal; }
+
+/* Altura calculada + límite por viewport para no romper en pantallas chicas */
+.table-wrap {
+  max-height: min(60vh, calc(var(--header-h) + var(--rows-visible) * var(--row-h)));
+  overflow: auto;
+  border-top: 1px solid var(--lwc-colorBorder, #dddbda);
+  border-bottom: 1px solid var(--lwc-colorBorder, #dddbda);
+}
+
+/* Opcional: fuerza truncado para evitar que filas crezcan por textos largos */
+.slds-table td .slds-truncate { white-space: nowrap; }

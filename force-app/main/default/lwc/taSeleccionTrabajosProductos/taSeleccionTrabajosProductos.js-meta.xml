@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordAction</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__GlobalAction</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordAction">
+            <actionType>ScreenAction</actionType>
+        </targetConfig>
+        <targetConfig targets="lightning__FlowScreen">
+            <property role="inputOnly" name="recordId" type="String" label="Record ID" description="The ID of the record to load"/>
+            <property role="inputOnly" name="workOrderNumber" type="String" label="Work Order Number" description="Work Order number to search for"/>
+            <property role="inputOnly" name="calledFromFlujoPrioritario" type="boolean" label="Llamado desde flujo Prioritario?" description="LWC called from a Flujo de atencion prioritaria?"/>
+            <property role="outputOnly" name="finishedFlujoPrioritario" type="boolean" label="Finalización de la selección para flujo Prioritario" description="Indica que ya se ha culminado la selección en el componente y que se ha aprobado temporalmente la OT"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,39 @@
+<template>
+    <lightning-modal-header label="Indique el motivo por el cual no está satisfecho"></lightning-modal-header>
+    <lightning-modal-body>
+        <template if:true={motivosNS.data}>
+            <lightning-combobox
+                label="Motivo de la No satisfacción" 
+                value={motivoSeleccionado} 
+                onchange={handleChange}
+                name="motivos"
+                options={motivosNS.data.values} required >
+            </lightning-combobox>
+        </template>
+        <template if:true={mostrarOtroMotivo}>
+            <lightning-input 
+                type="text" 
+                onchange={handleChange} 
+                label="Otro motivo de no satisfacción" 
+                name="OtroMotivo" 
+                value={OtroMotivo} 
+                required>
+            </lightning-input>
+        </template>
+        
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button
+            class="slds-button slds-m-left_x-small"
+            variant="brand"
+            label="Finalizar"
+            onclick={handleOptionClick}
+        ></lightning-button>
+        <lightning-button
+            class="slds-button"
+            variant="neutral"
+            label="Cancelar"
+            onclick={handleDismiss}
+        ></lightning-button>        
+    </lightning-modal-footer>
+  </template>

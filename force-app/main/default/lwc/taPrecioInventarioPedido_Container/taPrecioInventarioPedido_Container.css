@@ -1,0 +1,4 @@
+/* CHG-025 | Estilos mínimos */
+.pad { padding: 0.75rem; }
+.actions { display: flex; justify-content: flex-end; align-items: center; gap: 0.5rem; }
+.ml { margin-left: 0.5rem; }

@@ -1,0 +1,56 @@
+<!-- CHG-025 | taPrecioInventarioPedido_Container.html — Panel modal (solo Order) -->
+<template>
+    <lightning-quick-action-panel header="Verificación de Inventario y Precios (Pedido)">
+        <template if:true={loading}>
+            <div class="pad">
+                <lightning-spinner alternative-text="Cargando..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={loading}>
+            <template if:true={errorMessage}>
+                <div class="pad">
+                    <lightning-formatted-text value={errorMessage}></lightning-formatted-text>
+                </div>
+            </template>
+
+            <template if:false={errorMessage}>
+                <template if:true={readyForInventory}>
+                    <c-ta-precio-inventario-pedido_-inventario
+                        oninventorydone={handleInventoryDone}
+                        order-id={resolvedOrderId}
+                        warehouse-code={warehouseCode}>
+                    </c-ta-precio-inventario-pedido_-inventario>
+                    <c-ta-precio-inventario-pedido_-precios
+                        onpricesdone={handlePricesDone}
+                        order-id={resolvedOrderId}
+                        warehouse-code={warehouseCode}
+                        price-list={priceList}>
+                    </c-ta-precio-inventario-pedido_-precios>
+                </template>
+                <template if:false={readyForInventory}>
+                    <div class="pad">
+                        <lightning-formatted-text value="Preparando datos del pedido..."></lightning-formatted-text>
+                    </div>
+                </template>
+            </template>
+        </template>
+
+        <div slot="footer" class="actions">
+            <lightning-button
+                variant="brand"
+                label="Consultar precios ahora"
+                title="Consultar precios ahora"
+                disabled={disableRunPrices}
+                onclick={handleRunPrices}>
+            </lightning-button>
+
+            <lightning-button
+                class="ml"
+                label="Finalizar"
+                title="Finalizar"
+                onclick={handleFinish}>
+            </lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

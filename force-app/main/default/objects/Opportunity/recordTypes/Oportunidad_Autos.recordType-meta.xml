@@ -1173,6 +1173,33 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Estado_SIMIT__c</picklist>
+        <values>
+            <fullName>Cliente Aprobado SIMIT%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cliente con Multa Aprobado%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cliente con acuerdo de pago multas%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cliente con comparendos%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cliente con multas%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consulta SIMIT en proceso%2E</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Estado_V__c</picklist>
         <values>
             <fullName>Activo</fullName>

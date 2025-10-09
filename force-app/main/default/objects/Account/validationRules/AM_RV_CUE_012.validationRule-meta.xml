@@ -5,7 +5,7 @@
     <description>Se debe seleccionar SR. o SRA. Se debe seleccionar un Nombre.
 AM_RV_CUE_012</description>
     <errorConditionFormula>AND (    
-!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id),
+!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id),
 $User.AO_BypassApex__c = false,   $Profile.Name &lt;&gt; &quot;Administrador del sistema&quot;,
 NOT(CONTAINS(RecordType.Name,&quot;Juridica&quot;)), 
 OR(

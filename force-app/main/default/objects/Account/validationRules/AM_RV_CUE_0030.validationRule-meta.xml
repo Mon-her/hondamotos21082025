@@ -5,8 +5,8 @@
     <description>El número de telefono no puede ser igual al numero de documento.
 AM_RV_CUE_0030</description>
     <errorConditionFormula>AND(
-!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id),
-!contains(&apos;Administrador del sistema System Administrator&apos;,$Profile.Name),
+!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id),
+!contains(&#39;Administrador del sistema System Administrator&#39;,$Profile.Name),
 $User.AO_BypassApex__c = false, 
 OR(AM_Numero_de_documento__c   = Phone, AM_Numero_de_documento__c   =  PersonMobilePhone ), AM_Numero_de_documento__c&lt;&gt;null )</errorConditionFormula>
     <errorDisplayField>AM_Numero_de_documento__c</errorDisplayField>

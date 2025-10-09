@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Qu_hizo_con_su_anterior_motocicleta__c</fullName>
+    <externalId>false</externalId>
     <label>¿Qué hizo con su anterior motocicleta?</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

@@ -1749,6 +1749,33 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Politicas_Cumplimiento__c</picklist>
+        <values>
+            <fullName>Cliente Cumple con Política</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pendiente Validación Cumplimiento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pendiente Validación Cumplimiento Posterior</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Validación Cumplimiento Manual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Validación Cumplimiento Satisfactoria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Validación Cumplimiento no Satisfactoria</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Prefijo_Complemento__c</picklist>
         <values>
             <fullName>AC</fullName>

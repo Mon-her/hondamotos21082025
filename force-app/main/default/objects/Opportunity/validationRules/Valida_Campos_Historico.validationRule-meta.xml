@@ -3,7 +3,7 @@
     <fullName>Valida_Campos_Historico</fullName>
     <active>true</active>
     <description>Se encarga de validar los campos de la sección Histórico de la oportunidad</description>
-    <errorConditionFormula>AND( $User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, $User.Username&lt;&gt;&quot;eulchate@fanalca.com&quot; , $Profile.Name &lt;&gt; &quot;Asistentes service autos&quot;,$User.Username&lt;&gt;&quot;mfbautista@fanalca.com&quot;, $Profile.Name &lt;&gt; &quot;Administrador del sistema autos&quot;,!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id), TEXT(StageName)=&quot;PU&quot;, $Profile.Name &lt;&gt; &quot;Asesor de ventas Distribuidores&quot;,OR(
+    <errorConditionFormula>AND( $User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, $User.Username&lt;&gt;&quot;eulchate@fanalca.com&quot; , $Profile.Name &lt;&gt; &quot;Asistentes service autos&quot;,$User.Username&lt;&gt;&quot;mfbautista@fanalca.com&quot;, $Profile.Name &lt;&gt; &quot;Administrador del sistema autos&quot;,!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id), TEXT(StageName)=&quot;PU&quot;, $Profile.Name &lt;&gt; &quot;Asesor de ventas Distribuidores&quot;,OR(
 ISBLANK(Vehiculo_Anterior_MarcaLineaModelo__c),
 ISBLANK(TEXT(Posee_vehiculo_de_otra_marca__c)),
 ISBLANK(TEXT(Es_un_HONDA_adicional__c)),

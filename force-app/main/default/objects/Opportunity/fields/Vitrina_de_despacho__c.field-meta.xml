@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Vitrina_de_despacho__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
+    <externalId>false</externalId>
     <label>Vitrina de despacho</label>
     <referenceTo>Concesionario__c</referenceTo>
     <relationshipLabel>Oportunidades (Vitrina de despacho)</relationshipLabel>

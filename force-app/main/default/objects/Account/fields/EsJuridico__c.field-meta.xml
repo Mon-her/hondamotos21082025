@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>EsJuridico__c</fullName>
-    <formula>RecordType.DeveloperName = &apos;AM_CUE_Cuenta_empresarial&apos;</formula>
+    <externalId>false</externalId>
+    <formula>RecordType.DeveloperName = &#39;AM_CUE_Cuenta_empresarial&#39;</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>EsJuridico</label>
     <trackHistory>false</trackHistory>

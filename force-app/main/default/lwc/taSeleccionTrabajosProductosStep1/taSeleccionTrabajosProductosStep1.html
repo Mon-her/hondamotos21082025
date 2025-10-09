@@ -1,0 +1,59 @@
+<template>
+    <div class="slds-p-around_medium">
+        <h2 class="slds-text-heading_medium slds-m-bottom_small">Paso 1: Seleccionar trabajo principal</h2>
+
+        <!-- Encabezado opcional -->
+        <template if:true={hasHeader}>
+            <section class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <li><b>Número de Pre OT:</b> {headerData.preOtNumber}</li>
+                        <li><b>Estado de Pre OT:</b> {headerData.preOtStatus}</li>
+                        <li><b>Clase de OT:</b> {headerData.workOrderClass}</li>
+                        <li><b>Categoría de Servicio:</b> {headerData.serviceCategory}</li>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <li><b>Vehículo:</b> {headerData.vehicleName}</li>
+                        <li><b>Línea (Modelo):</b> {headerData.modelLine}</li>
+                        <li><b>Taller:</b> {headerData.tallerName}</li>
+                </div>
+            </section>
+        </template>
+
+        <!-- Categoría de Servicio -->
+        <div class="slds-m-bottom_small">
+            <lightning-combobox
+                name="categoriaServicio"
+                label="Categoría de Servicio"
+                value={selectedCategoriaServicio}
+                options={categoriaOptions}
+                placeholder="Seleccionar"
+                onchange={onCategoriaChange}>
+            </lightning-combobox>
+        </div>
+
+        <!-- Datatable de Work Types -->
+        <div class="table-wrap slds-scrollable_y" role="region" aria-label="Tipos de trabajo" style="--rows-visible: 10;">
+            <lightning-datatable
+                key-field="Id"
+                data={workTypes}
+                columns={workTypeColumns}
+                max-row-selection="1"
+                selected-rows={selectedRows}
+                onrowselection={onRowSelection}
+                min-column-width="120"
+                wrap-text-max-lines="3">
+            </lightning-datatable>
+
+            <template if:true={isLoading}>
+                <div class="slds-p-around_small"><lightning-spinner size="small"></lightning-spinner></div>
+            </template>
+            <template if:false={isLoading}>
+                <template if:true={isEmpty}>
+                    <div class="slds-p-top_small slds-text-color_weak">
+                        No hay tipos de trabajo para los criterios actuales.
+                    </div>
+                </template>
+            </template>
+        </div>
+    </div>
+</template>

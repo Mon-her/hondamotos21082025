@@ -1,0 +1,508 @@
+<template>
+    <!-- Lookup Screen -->
+    <template if:true={showLookupComponent}>
+        <lightning-card title="Buscar Orden de Trabajo" icon-name="standard:work_order">
+            <div class="slds-p-around_medium">
+                <lightning-input
+                    label="Número de Orden de Trabajo"
+                    value={workOrderNumber}
+                    onchange={handleWorkOrderSelection}
+                    placeholder="Ingrese el número de OT"
+                    class="slds-m-bottom_medium">
+                </lightning-input>
+                
+                <!-- OR Use a lookup component
+                <lightning-record-edit-form
+                    object-api-name="WorkOrder"
+                    onsuccess={handleWorkOrderSelection}>
+                    <lightning-input-field
+                        field-name="WorkOrderNumber"
+                        required>
+                    </lightning-input-field>
+                </lightning-record-edit-form> -->
+            </div>
+        </lightning-card>
+    </template>
+    
+    <!-- Main Component (your original implementation) -->
+    <template if:true={showMainComponent}>
+        <!-- Paste your original component HTML here -->
+        <!-- Make sure to update all references to use the workOrder property -->
+         <lightning-card title={stepTitle}>
+            <div class="slds-p-around_medium">
+                <!-- Loading spinner -->
+                <template if:true={isLoading}>
+                    <div class="slds-align_absolute-center slds-m-vertical_large">
+                        <lightning-spinner alternative-text="Cargando" size="large"></lightning-spinner>
+                    </div>
+                </template>
+                <!-- Display record info -->
+            <template if:false={calledFromFlujoPrioritario}  >
+                 <template if:true={workOrder}>
+                    <div class="slds-card slds-m-bottom_medium">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title slds-truncate">
+                                        <span class="slds-text-heading_small">Información de la Orden de Trabajo</span>
+                                    </h2>
+                                </div>
+                            </header>
+                        </div>
+                        <div class="slds-card__body">
+                            <ul class="slds-list_dotted slds-m-around_medium">
+                                <li class="slds-item">
+                                    <span class="slds-text-title">Número de Pre OT:</span>
+                                    <span class="slds-text-body_regular slds-m-left_x-small">{workOrder.WorkOrderNumber}</span>
+                                </li>
+                                <li class="slds-item">
+                                    <span class="slds-text-title">Nombre de Vehículo:</span>
+                                    <span class="slds-text-body_regular slds-m-left_x-small">{asset.Name}</span>
+                                </li>
+                                 <li class="slds-item">
+                                    <span class="slds-text-title">Línea (Modelo):</span>
+                                    <span class="slds-text-body_regular slds-m-left_x-small">{asset.Modelo__c}</span>
+                                </li>
+                                <li class="slds-item">
+                                    <span class="slds-text-title">Estado de Pre OT:</span>
+                                    <span class="slds-text-body_regular slds-m-left_x-small">{status}</span>
+                                </li>
+                                <template if:true={hasCampaign}>
+                                    <li class="slds-item">
+                                        <span class="slds-text-title">Campaña:</span>
+                                        <span class="slds-text-body_regular slds-m-left_x-small">{workOrder.nombreCampana__c}</span>
+                                    </li>
+                                </template>
+                                
+                                <li class="slds-item">
+                                    <span class="slds-text-title">Atención prioritaria:</span>
+                                    <span class="slds-text-body_regular slds-m-left_x-small">{workOrder.atencionPrioritaria__c}</span>
+                                </li>
+                                <li class="slds-item">
+                                    <span class="slds-text-title">Taller:</span>
+                                    <template if:true={taller}>
+                                        <span class="slds-text-body_regular slds-m-left_x-small">{taller.Name}</span>
+                                    </template>
+                                </li>
+                                <li class="slds-item">
+                                    <span class="slds-text-title">Clase de OT:</span>
+                                    <span class="slds-text-body_regular slds-m-left_x-small">{workOrder.claseOT__c}</span>
+                                </li>
+                                <li class="slds-item">
+                                    <span class="slds-text-title">Asunto:</span>
+                                    <span class="slds-text-body_regular slds-m-left_x-small">{workOrder.Subject}</span>
+                                </li>
+                                <li class="slds-item">
+                                    <span class="slds-text-title">Prioridad:</span>
+                                    <span class="slds-text-body_regular slds-m-left_x-small">{workOrder.Priority}</span>
+                                </li>
+                                <template if:true={ot}>
+                                    <li class="slds-item">
+                                        <span class="slds-text-title">Categoría de Servicio:</span>
+                                        <span class="slds-text-body_regular slds-m-left_x-small">{categoria}</span>
+                                    </li>
+                                </template>
+                                
+                            </ul>
+                            
+                            <!--div class="slds-divider"></div>
+                            
+                            <ul class="slds-list_dotted slds-m-around_medium">
+                               
+                                <li class="slds-item">
+                                    <span class="slds-text-title">Categoria de servicio principal:</span>
+                                    <span class="slds-text-body_regular slds-m-left_x-small">{workOrder.categoriaServicio__c}</span>
+                                </li>
+                                <li class="slds-item">
+                                    <span class="slds-text-title">Tipo de trabajo principal:</span>
+                                    <template if:true={mainWorkType}>
+                                        <span class="slds-text-body_regular slds-m-left_x-small">{mainWorkType.Name}</span>
+                                    </template>
+                                </li>
+                            </ul>-->
+                        </div>
+                    </div>
+                </template>
+            </template>
+           
+                
+                <template if:true={isStep1}>
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="categoriaServicio">Categoría de Servicio</label>
+                        <div class="slds-form-element__control">
+                            <template if:true={hasCampaign}>
+                                <lightning-combobox
+                                    name="categoriaServicioCampana"
+                                    value={selectedCategoriaServicio}
+                                    options={categoriaServicioCampanaOptions}
+                                    onchange={handleCategoriaServicioChange}>
+                                </lightning-combobox>
+                            </template>
+                            <template if:false={hasCampaign}>
+                                <lightning-combobox
+                                    name="categoriaServicio"
+                                    value={selectedCategoriaServicio}
+                                    options={categoriaServicioOptions}
+                                    onchange={handleCategoriaServicioChange}>
+                                </lightning-combobox>
+                            </template>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="slds-m-top_large">
+                        <!-- Data Table with Fixed Height -->
+                        <div class="table-container">
+                            <lightning-datatable
+                                key-field="Id"
+                                data={workTypes}
+                                columns={workTypeColumns}
+                                selected-rows={selectedWorkTypes}
+                                onrowselection={handleWorkTypeSelection}
+                                max-row-selection="1">
+                            </lightning-datatable>
+                        </div>
+                        
+                    </div>
+
+                    
+                </template>
+                
+                
+                <!-- Step 2: Secondary Work Types -->
+                <template if:true={isStep2}>
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="secondaryCategories">Categorías de Servicio Secundarias</label>
+                        <div class="slds-form-element__control">
+                            <template if:true={hasCampaign}>
+                                <lightning-dual-listbox
+                                    name="secondaryCategoriesCampana"
+                                    label="Categorías de Servicio"
+                                    source-label="Disponibles"
+                                    selected-label="Seleccionadas"
+                                    options={categoriaServicioCampanaOptions}
+                                    value={selectedSecondaryCategories}
+                                    onchange={handleSecondaryCategoriesChange}>
+                                </lightning-dual-listbox>
+                            </template>
+                            <template if:false={hasCampaign}>
+                                <lightning-dual-listbox
+                                    name="secondaryCategories"
+                                    label="Categorías de Servicio"
+                                    source-label="Disponibles"
+                                    selected-label="Seleccionadas"
+                                    options={categoriaServicioOptions}
+                                    value={selectedSecondaryCategories}
+                                    onchange={handleSecondaryCategoriesChange}>
+                                </lightning-dual-listbox>
+                            </template>
+                        </div>
+                    </div>
+                    
+                    <div class="slds-m-top_large">
+                        <!-- Data Table with Fixed Height -->
+                        <div class="table-container">
+                            <lightning-datatable
+                                key-field="Id"
+                                data={secondaryWorkTypes}
+                                columns={workTypeColumns}
+                                selected-rows={selectedSecondaryWorkTypes}
+                                onrowselection={handleSecondaryWorkTypeSelection}>
+                            </lightning-datatable>        
+                        </div>
+                    
+                        
+                        <div class="slds-m-top_medium slds-text-heading_medium">
+                            Duración Total: {totalDuration} minutos
+                        </div>
+                    </div>
+                </template>
+                
+                <!-- Step 3: Additional Products -->
+                <template if:true={isStep3}>
+                    <!-- Search and toggle section -->
+                    <div class="slds-p-around_medium slds-grid slds-grid_align-spread">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input
+                                type="search"
+                                label="Search Products"
+                                value={searchTerm}
+                                onchange={handleSearch}
+                                placeholder="Buscar por nombre, referencia o descripción"
+                                variant="label-hidden">
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-text-align_right">
+                            <lightning-button
+                                label={toggleButtonLabel}
+                                onclick={toggleShowOnlySelected}
+                                variant="neutral">
+                            </lightning-button>
+                        </div>
+                    </div>
+
+                    <!-- Counters -->
+                    <div class="slds-grid slds-grid_align-spread slds-m-bottom_medium">
+                        <div class="slds-col">
+                            <span class="slds-text-heading_small">Seleccionados: {selectedProductsCount}</span>
+                        </div>
+                        <div class="slds-col">
+                            <span class="slds-text-heading_small">Total Cantidad: {totalProductsQuantity}</span>
+                        </div>
+                    </div>
+
+                    <!-- Products table -->
+                    <!-- Data Table with Fixed Height -->
+                    <div class="table-container">
+                        <lightning-datatable
+                                key-field="Id"
+                                data={displayProducts}
+                                columns={productColumns}
+                                selected-rows={selectedProductRows}
+                                onrowselection={handleProductSelection}
+                                oncellchange={handleQuantityChange}
+                                suppress-bottom-bar
+                                hide-checkbox-column="false"
+                            >
+                                
+                            </lightning-datatable>
+                    </div>
+                    
+                </template>
+                
+                <template if:true={isStep4}>
+                    <div class="slds-m-bottom_medium">
+                        <h2 class="slds-text-heading_medium">Vehículos en Campaña</h2>
+                        <div class="table-container">
+                            <lightning-datatable
+                                key-field="Id"
+                                data={campaignVehicles}
+                                columns={campaignVehicleColumns}
+                                selected-rows={selectedCampaignVehicles}
+                                onrowselection={handleCampaignVehicleSelection}>
+                            </lightning-datatable>
+                        </div>
+                        
+                    </div>
+                    
+                    <template if:true={hasSelectedCampaignVehicles}>
+                         <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="secondaryCategories">Categorías de Servicio Secundarias</label>
+                            <div class="slds-form-element__control">
+                                <lightning-dual-listbox
+                                    name="secondaryCampaignCategories"
+                                    label="Categorías de Servicio para campañas"
+                                    source-label="Disponibles"
+                                    selected-label="Seleccionadas"
+                                    options={categoriaServicioCampanaOptions}
+                                    value={selectedCampaignCategories}
+                                    onchange={handleSecondaryCampaignCategoriesChange}>
+                                </lightning-dual-listbox>
+                            </div>
+                        </div>
+                        
+                        <div class="slds-m-top_large">
+                            <!-- Data Table with Fixed Height -->
+                            <div class="table-container">
+                                <lightning-datatable
+                                    key-field="Id"
+                                    data={campaignWorkTypes}
+                                    columns={workTypeColumns}
+                                    selected-rows={selectedCampaignWorkTypes}
+                                    onrowselection={handleCampaignWorkTypeSelection}>
+                                </lightning-datatable>
+                            </div>
+                            
+                            
+                            <div class="slds-m-top_medium slds-text-heading_medium">
+                                Duración Total: {campaignTotalDuration} minutos
+                            </div>
+                        </div>
+                    </template>
+                </template>
+                
+                <!-- Step 5: Summary -->
+                <template if:true={isStep5}>
+                    <template if:false={isCompleted}>
+                        <ul class="slds-list_dotted slds-m-around_medium">
+                            <li class="slds-item">
+                                <span class="slds-text-title">Categoria de servicio principal:</span>
+                                <template if:true={summaryData.workOrder}>
+                                    <span class="slds-text-body_regular slds-m-left_x-small">{summaryData.workOrder.categoriaServicio__c}</span>
+                                </template>
+                                
+                            </li>
+                            <li class="slds-item">
+                                <span class="slds-text-title">Tipo de trabajo principal:</span>
+                                <template if:true={summaryData.mainWorkType}>
+                                    <span class="slds-text-body_regular slds-m-left_x-small">{summaryData.mainWorkType.Name}</span>
+                                </template>
+                                
+                            </li>
+                        </ul>
+                        <!-- Show status message if needed -->
+                        <template if:true={summaryData.isSuccess}>
+                            <div class="slds-notice slds-notice_warning slds-m-bottom_medium">
+                                <div class="slds-notice__content">
+                                    <span class="slds-icon_container slds-icon-utility-warning">
+                                        <lightning-icon icon-name="utility:warning" size="small"></lightning-icon>
+                                    </span>
+                                    <span class="slds-m-left_x-small">{summaryData.status}</span>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- ProductRequired Table -->
+                        <div class="slds-card slds-m-bottom_medium">
+                            <h2 class="slds-text-heading_medium slds-p-around_medium">Productos Requeridos</h2>
+                            <div class="table-container">
+                                <lightning-datatable
+                                    key-field="Id"
+                                    data={summaryData.productRequired}
+                                    columns={productRequiredColumns}
+                                    hide-checkbox-column>
+                                </lightning-datatable>
+                            </div>
+                            
+                        </div>
+
+                        <!-- Trabajos sin Productos -->
+                        <div class="slds-card slds-m-bottom_medium">
+                            <h2 class="slds-text-heading_medium slds-p-around_medium">Tipos de trabajos Secundarios</h2>
+                            <div class="table-container">
+                                <lightning-datatable
+                                    key-field="Id"
+                                    data={summaryData.workTypesWithoutProducts}
+                                    columns={trabajosSecundariosSummaryWorkTypes}
+                                    hide-checkbox-column>
+                                </lightning-datatable>
+                            </div>
+                            
+                        </div>
+
+                        <!-- Productos adicionales-->
+                         <template if:false={hasCampaign}>
+                            <template if:false={isRepuestosMode}>
+                                <div class="slds-card slds-m-bottom_medium">
+                                    <h2 class="slds-text-heading_medium slds-p-around_medium">Productos adicionales</h2>
+                                    <div class="table-container">
+                                        <lightning-datatable
+                                            key-field="Id"
+                                            data={summaryData.workTypesWithProducts}
+                                            columns={trabajosSecundariosSummaryProducts}
+                                            hide-checkbox-column>
+                                        </lightning-datatable>
+                                </div>
+                                
+                            </div>
+                            </template>
+                            
+                         </template>
+                        
+                    </template>
+                    
+
+                    <div class="slds-p-around_medium slds-text-align_center">
+                        <template if:true={seeGoWOButton}>
+                                <lightning-button 
+                                    label="Ir a la Orden de Trabajo"
+                                    variant="neutral"
+                                    onclick={navigateToWorkOrder}
+                                    class="slds-m-top_small">
+                                </lightning-button>
+                            
+                        </template>
+                        
+                    </div>
+
+                    <div class="slds-p-around_medium slds-text-align_center">
+                        <template if:false={calledFromFlujoPrioritario}>
+                            <template if:true={isCompleted}>
+                                <template if:false={seeGoWOButton}>
+                                    <template if:false={isRepuestosMode}>
+                                        <div class="slds-box slds-theme_success slds-m-bottom_medium">
+                                            <p class="slds-text-heading_small">Crear evidencias de recepción y ver Orden de trabajo</p>
+                                            <lightning-button 
+                                                label="Pasar a Evidencias de recepción del vehículo"
+                                                variant="neutral"
+                                                onclick={handleUpdateStatusEvidenciaRecepcion}
+                                                class="slds-m-top_small">
+                                            </lightning-button>
+                                        </div>
+                                    </template>
+                                    
+                                </template>
+                            </template>
+                        </template>
+                        
+                    </div>
+                </template>
+
+                <template if:true={showInventoryModal}>
+                    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                        <div class="slds-modal__container">
+                            <header class="slds-modal__header">
+                                <h2 class="slds-text-heading_medium">Inventario Insuficiente</h2>
+                            </header>
+                            
+                            <div class="slds-modal__content slds-p-around_medium">
+                                <div class="slds-m-bottom_large">
+                                    <h3 class="slds-text-heading_small">Productos con inventario insuficiente en la bodega&nbsp; 
+                                        <template if:true={location}>
+                                            {location.codigoBodega__c}
+                                        </template>
+                                    </h3>
+                                    <lightning-datatable
+                                        key-field="referencia"
+                                        data={insufficientInventory}
+                                        columns={insufficientInventoryColumns}
+                                        hide-checkbox-column>
+                                    </lightning-datatable>
+                                </div>
+                                
+                                <div class="slds-m-top_large">
+                                    <h3 class="slds-text-heading_small">Inventario disponible en otras bodegas</h3>
+                                    <lightning-datatable
+                                        key-field="referencia"
+                                        data={otherWarehouseInventory}
+                                        columns={otherWarehouseColumns}
+                                        hide-checkbox-column>
+                                    </lightning-datatable>
+                                </div>
+                            </div>
+                            
+                            <footer class="slds-modal__footer">
+                                <button class="slds-button slds-button_neutral" onclick={closeInventoryModal}>Cerrar</button>
+                            </footer>
+                        </div>
+                    </section>
+                    <div class="slds-backdrop slds-backdrop_open"></div>
+                </template>
+                    
+
+                <!-- Navigation buttons -->
+                 <template if:true={seeNavigationButtons}>
+                    <div class="slds-m-top_large slds-grid slds-grid_align-spread">
+                        <div>
+                            <lightning-button
+                                label="Anterior"
+                                onclick={previousStep}
+                                disabled={isStepDisabled}>
+                            </lightning-button>
+                        </div>
+                        <div>
+                            <lightning-button
+                                label={nextButtonLabel}
+                                variant="brand"
+                                onclick={nextStep}
+                                disabled={isLoading}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </template> 
+                
+            </div>
+        </lightning-card>
+    </template>
+    
+</template>

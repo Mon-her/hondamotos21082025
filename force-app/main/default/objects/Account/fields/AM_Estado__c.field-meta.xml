@@ -3,6 +3,7 @@
     <fullName>AM_Estado__c</fullName>
     <defaultValue>&quot;Activo&quot;</defaultValue>
     <description>Esta de la cuenta del cliente</description>
+    <externalId>false</externalId>
     <label>Estado</label>
     <required>true</required>
     <trackFeedHistory>false</trackFeedHistory>

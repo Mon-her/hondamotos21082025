@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>AM_Orientacion_via_secundaria__c</fullName>
     <description>Req. ID AM-006. Campo utilizado en la concatenación de la dirección.</description>
+    <externalId>false</externalId>
     <label>Orientación via secundaria</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

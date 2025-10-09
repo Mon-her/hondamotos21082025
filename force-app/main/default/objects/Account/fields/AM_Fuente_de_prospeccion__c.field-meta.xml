@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>AM_Fuente_de_prospeccion__c</fullName>
     <description>Este campo es obligatorio.</description>
+    <externalId>false</externalId>
     <inlineHelpText>Este campo es obligatorio.</inlineHelpText>
     <label>Fuente de prospección</label>
     <required>false</required>

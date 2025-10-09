@@ -3,6 +3,7 @@
     <fullName>AM_Ciudad__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <description>Req. ID AM-006. Nombre de municipio.</description>
+    <externalId>false</externalId>
     <label>Ciudad</label>
     <referenceTo>AM_Municipio__c</referenceTo>
     <relationshipLabel>Cuentas</relationshipLabel>

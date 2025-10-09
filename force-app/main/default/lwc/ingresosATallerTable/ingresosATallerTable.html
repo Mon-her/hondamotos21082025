@@ -1,0 +1,57 @@
+<template>
+    <lightning-quick-action-panel>
+        <div class="slds-p-around_xx-small slds-small-p-around_medium slds-medium-p-around_large">
+            <lightning-card title="Ingresos a Taller" icon-name="standard:work_order">
+                <div slot="actions">
+                    <lightning-button label="Cerrar" onclick={handleClose} variant="neutral"></lightning-button>
+                </div>
+                <template if:true={ingresos}>
+                    <div style="overflow-x: auto;">
+                        <lightning-datatable
+                            key-field="id"
+                            data={ingresos}
+                            columns={columns}
+                            hide-checkbox-column
+                            onrowaction={handleRowAction}>
+                        </lightning-datatable>
+                    </div>
+                </template>
+                <template if:true={error}>
+                    <lightning-card title="Error">
+                        <p>{error.body.message}</p>
+                    </lightning-card>
+                </template>
+                <template if:false={ingresos}>
+                    <p>No se encontraron registros de ingresos de taller.</p>
+                </template>
+            </lightning-card>
+    
+            <!-- Modal -->
+            <template if:true={isModalOpen}>
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading" aria-modal="true" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container slds-size_1-of-1 slds-small-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1"><!--div class="slds-modal__container slds-size_1-of-1 slds-small-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-4"-->
+                        <header class="slds-modal__header">
+                            <h2 class="slds-text-heading_medium">Detalles</h2>
+                            <!--button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick={closeModal} title="Close">
+                                <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"></lightning-icon>
+                            </button-->
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <!-- Display record details in view mode -->
+                            <lightning-record-form 
+                                record-id={selectedRecordId}
+                                object-api-name="Ingreso_a_taller__c"
+                                layout-type="Full"
+                                mode="readonly">
+                            </lightning-record-form>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <lightning-button label="Cerrar" onclick={closeModal} variant="neutral"></lightning-button>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+        </div>
+    </lightning-quick-action-panel>
+</template>

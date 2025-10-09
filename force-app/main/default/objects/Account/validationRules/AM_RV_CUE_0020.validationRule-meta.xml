@@ -6,7 +6,7 @@
 AM_RV_CUE_0020</description>
     <errorConditionFormula>AND
 (
-!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id),
+!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id),
 $User.AO_BypassApex__c = false, 
 BEGINS(  AM_Numero_de_documento__c , &quot;0&quot;),
 OR( TEXT(AM_Tipo_de_documento__c)= &quot;NIT&quot;,

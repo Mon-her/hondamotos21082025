@@ -1,0 +1,134 @@
+<template>
+    <lightning-card title="Agregar productos al pedido" icon-name="standard:order_item">
+        <div class="slds-p-around_medium">
+            <!-- Loading spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-align_absolute-center slds-m-vertical_large">
+                    <lightning-spinner alternative-text="Cargando" size="large"></lightning-spinner>
+                </div>
+            </template>
+            <!-- Display record info -->
+            <template if:true={order}>
+            <div class="slds-card slds-m-bottom_medium">
+                <div class="slds-card__header slds-grid">
+                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                        <div class="slds-media__body">
+                            <h2 class="slds-card__header-title slds-truncate">
+                                <span class="slds-text-heading_small">Información del Pedido</span>
+                            </h2>
+                        </div>
+                    </header>
+                </div>
+                <div class="slds-card__body">
+                    <ul class="slds-list_dotted slds-m-around_medium">
+                        <li class="slds-item">
+                            <span class="slds-text-title">Número de Pedido:</span>
+                            <span class="slds-text-body_regular slds-m-left_x-small">{number}</span>
+                        </li>
+                        <li class="slds-item">
+                            <span class="slds-text-title">Estado de Pedido:</span>
+                            <span class="slds-text-body_regular slds-m-left_x-small">{status}</span>
+                        </li>
+                        <li class="slds-item">
+                            <span class="slds-text-title">Orden de trabajo:</span>
+                            <span class="slds-text-body_regular slds-m-left_x-small">{woNumber}</span>
+                        </li>
+                        <li class="slds-item">
+                            <span class="slds-text-title">Estado de la Orden de trabajo:</span>
+                            <span class="slds-text-body_regular slds-m-left_x-small">{woStatus}</span>
+                        </li>
+                        
+                    </ul>
+                    
+                    
+                </div>
+            </div>
+            <template if:false={showAddProducts}>
+                <div class="slds-box slds-theme_warning">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:warning" size="small" class="slds-icon-text-warning"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <h3 class="slds-text-heading_small">No se puede agregar ítems al pedido</h3>
+                            <template if:false={esBorrador}>
+                                <p>Sólo se pueden agregar ítems a los pedidos cuando se encuentra en "Borrador".</p>
+                                <p class="slds-m-top_x-small slds-text-color_weak">
+                                    Estado actual: <strong>{status}</strong>
+                                </p>
+                            </template>
+                            
+                            <template if:false={esDuplicado}>
+                                <p>Sólo se pueden agregar ítems a los pedidos duplicados.</p>
+                            </template>
+                            
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={showAddProducts}>
+                <!-- Search and toggle section -->
+                <div class="slds-p-around_medium slds-grid slds-grid_align-spread">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="search"
+                            label="Search Products"
+                            value={searchTerm}
+                            onchange={handleSearch}
+                            placeholder="Buscar por nombre, referencia o descripción"
+                            variant="label-hidden">
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col slds-text-align_right">
+                        <lightning-button
+                            label={toggleButtonLabel}
+                            onclick={toggleShowOnlySelected}
+                            variant="neutral">
+                        </lightning-button>
+                    </div>
+                </div>
+
+                <!-- Counters -->
+                <div class="slds-grid slds-grid_align-spread slds-m-bottom_medium">
+                    <div class="slds-col">
+                        <span class="slds-text-heading_small">Seleccionados: {selectedProductsCount}</span>
+                    </div>
+                    <div class="slds-col">
+                        <span class="slds-text-heading_small">Total Cantidad: {totalProductsQuantity}</span>
+                    </div>
+                </div>
+
+                <!-- Products table -->
+                <!-- Data Table with Fixed Height -->
+                <div class="table-container">
+                    <lightning-datatable
+                            key-field="Id"
+                            data={displayProducts}
+                            columns={productColumns}
+                            selected-rows={selectedProductRows}
+                            onrowselection={handleProductSelection}
+                            oncellchange={handleQuantityChange}
+                            suppress-bottom-bar
+                            hide-checkbox-column="false"
+                        >
+                            
+                        </lightning-datatable>
+                </div>         
+                
+                <div class="slds-m-top_medium slds-text-align_center">
+                    <lightning-button
+                        variant="brand"
+                        label="Agregar productos"
+                        onclick={saveAdditionalProducts}
+                        disabled={disableAddProductsButton}>
+                    </lightning-button>
+                </div>
+            </template>
+            
+
+        </template>    
+        </div>
+    </lightning-card>
+    
+</template>

@@ -3,6 +3,7 @@
     <fullName>Lista_Restrictiva__c</fullName>
     <defaultValue>false</defaultValue>
     <description>Campo que si está en true permite consumir el web service de Creación de Cliente en SAP</description>
+    <externalId>false</externalId>
     <label>Sin coincidencias listas restrictivas</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

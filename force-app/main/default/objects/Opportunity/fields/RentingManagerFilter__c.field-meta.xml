@@ -5,10 +5,10 @@
     <formula>IF( AND(OR(CreatedBy.ManagerId =  $User.Id,
            CreatedById = $User.Id,
            AND(OR(AND(CreatedBy.ManagerId = $User.ManagerId,Owner.Profile.Name!= 
-                      &apos;Gerencias autos&apos;,CreatedBy.ProfileId = &apos;00e3l0000014XUI&apos;),
+                      &#39;Gerencias autos&#39;,CreatedBy.ProfileId = &#39;00e3l0000014XUI&#39;),
                   CreatedById = $User.ManagerId) 
-                ,(CONTAINS( $Profile.Name , &apos;Analista de Mercadeo agencia autos&apos;) || 
-                   CONTAINS( $Profile.Name , &apos;Administrativo autos&apos;))
+                ,(CONTAINS( $Profile.Name , &#39;Analista de Mercadeo agencia autos&#39;) || 
+                   CONTAINS( $Profile.Name , &#39;Administrativo autos&#39;))
                )
            )
      , TEXT(Tipo_de_Oportunidad__c)=&quot;Renting&quot; ),1,0)</formula>

@@ -1,0 +1,147 @@
+<template>
+    <div class="container slds-p-around_medium">
+        <!-- Progreso (oculto en pantallas pequeñas) -->
+        <div class="progress-wrap slds-show_medium">
+            <lightning-progress-indicator current-step={progressStep} type="base">
+                <lightning-progress-step label="1" value="1"></lightning-progress-step>
+                <lightning-progress-step label="2" value="2"></lightning-progress-step>
+                <lightning-progress-step label="3" value="3"></lightning-progress-step>
+                <lightning-progress-step label="4" value="4"></lightning-progress-step>
+                <lightning-progress-step label="5" value="5"></lightning-progress-step>
+            </lightning-progress-indicator>
+        </div>
+
+        <!-- STEP 0: Buscar WorkOrder por número (solo Global Action / sin recordId) -->
+        <template if:true={isStep0}>
+            <c-ta-seleccion-trabajos-productos-step0
+                onfound={handleStep0Found}
+            ></c-ta-seleccion-trabajos-productos-step0>
+        </template>
+
+        <!-- STEP 1 -->
+        <template if:true={isStep1}>
+            <c-ta-seleccion-trabajos-productos-step1
+                work-order-id={recordId}
+                header-data={headerData}
+                has-campaign={hasCampaign}
+                categoria-servicio-options={step1CategoriaOptions}
+                categoria-servicio-campana-options={step1CategoriaCampanaOptions}
+                selected-categoria-servicio={step1SelectedCategoria}
+                work-types={step1WorkTypes}
+                selected-rows={step1SelectedRows}
+                oncategchange={handleStep1CategoriaChange}
+                onworktypeselect={handleStep1WorkTypeSelect}>
+            </c-ta-seleccion-trabajos-productos-step1>
+
+            <div class="footer-actions">
+                <lightning-button variant="neutral" label="Cerrar" onclick={closeAction}></lightning-button>
+                <lightning-button variant="brand" label="Siguiente" onclick={handleNextFromStep1} disabled={disableNextFromStep1}></lightning-button>
+            </div>
+        </template>
+
+       <!-- STEP 2 -->
+        <template if:true={isStep2}>
+            <div class="scroll-section">
+                <c-ta-seleccion-trabajos-productos-step2
+                    work-order-id={recordId}
+                    header-data={headerData}
+                    onnext={handleNext}
+                    onprevious={handlePrevious}
+                    onshowinventory={handleShowInventory}>
+                </c-ta-seleccion-trabajos-productos-step2>
+            </div>
+                <div class="slds-grid slds-grid_align-spread slds-m-top_medium">
+                    <lightning-button variant="neutral" label="Anterior" onclick={clickPrevFromStep2}></lightning-button>
+                    <lightning-button variant="brand" label="Siguiente" onclick={clickNextFromStep2}></lightning-button>
+                </div>
+        </template>
+
+        <!-- STEP 3 -->
+        <template if:true={isStep3}>
+            <div class="scroll-section">
+                <c-ta-seleccion-trabajos-productos-step3
+                    work-order-id={recordId}
+                    header-data={headerData}
+                    onnext={handleNext}
+                    onprevious={handlePrevious}
+                    onshowinventory={handleShowInventory}>
+                </c-ta-seleccion-trabajos-productos-step3>
+            </div>
+                <div class="slds-grid slds-grid_align-spread slds-m-top_medium">
+                    <lightning-button variant="neutral" label="Anterior" onclick={clickPrevFromStep3}></lightning-button>
+                    <lightning-button variant="brand" label="Siguiente" onclick={clickNextFromStep3}></lightning-button>
+                </div>
+        </template>
+        
+        <!-- STEP 4 -->
+        <template if:true={isStep4}>
+            <div class="scroll-section">
+                <c-ta-seleccion-trabajos-productos-step4
+                    work-order-id={recordId}
+                    header-data={headerData}
+                    onnext={handleNext}
+                    onprevious={handlePrevious}
+                    onreject={handleRejectCampaigns}
+                    onshowinventory={handleShowInventory}>
+                </c-ta-seleccion-trabajos-productos-step4>
+            </div>
+            <div class="footer-actions">
+                <lightning-button variant="neutral" label="Cerrar" onclick={closeAction}></lightning-button>
+                <lightning-button variant="brand" label="Siguiente" onclick={handleNextFromStep4} disabled={disableNextFromStep4}></lightning-button>
+            </div>
+        </template>
+
+        <!-- STEP 5 -->
+        <template if:true={isStep5}>
+            <div class="scroll-section">
+                <c-ta-seleccion-trabajos-productos-step5
+                    work-order-id={recordId}
+                    is-repuestos-mode={isRepuestosMode}
+                    header-data={headerData}
+                    see-go-w-o-button
+                    onprevious={handlePrevious}
+                    ondone={handleDone}
+                    ongotoworkorder={handleGotoWorkOrder}
+                    ongotoevidencias={handleGotoEvidencias}>
+                </c-ta-seleccion-trabajos-productos-step5>
+            </div>
+        </template>
+    </div>
+
+    <!-- Modal transversal de inventario -->
+    <template if:true={showInventoryModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Inventario insuficiente</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <template if:true={insufficientInventory}>
+                        <p class="slds-text-title_caps slds-m-bottom_x-small">Detalle</p>
+                        <!--pre class="slds-box slds-theme_default slds-scrollable_y modal-pre">{insufficientInventory}</pre-->
+                        <lightning-datatable
+                            key-field="referencia"
+                            data={insufficientInventory}
+                            columns={insufficientInventoryColumns}
+                            hide-checkbox-column>
+                        </lightning-datatable>
+                    </template>
+                    <template if:true={otherWarehouseInventory}>
+                        <p class="slds-text-title_caps slds-m-top_medium slds-m-bottom_x-small">Otros almacenes</p>
+                        <!--pre class="slds-box slds-theme_default slds-scrollable_y modal-pre">{otherWarehouseInventory}</pre-->
+                        <lightning-datatable
+                            key-field="referencia"
+                            data={otherWarehouseInventory}
+                            columns={otherWarehouseColumns}
+                            hide-checkbox-column>
+                        </lightning-datatable>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cerrar" onclick={closeInventoryModal}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

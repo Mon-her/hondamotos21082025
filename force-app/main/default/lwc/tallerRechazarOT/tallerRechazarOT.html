@@ -1,0 +1,45 @@
+<template>
+    <lightning-modal-header label="Indique el motivo por el cual no se aprueba"></lightning-modal-header>
+    <lightning-modal-body>
+        <template if:true={motivosRechazo.data}>
+            <lightning-combobox
+                label="Motivo de rechazo" 
+                value={motivoSeleccionado} 
+                onchange={handleChange}
+                name="motivos"
+                options={motivosRechazo.data.values} required >
+            </lightning-combobox>
+        </template>
+        <template if:true={mostrarOtroMotivo}>
+            <lightning-input 
+                type="text" 
+                onchange={handleChange} 
+                label="Otro motivo de rechazo" 
+                name="OtroMotivo" 
+                value={OtroMotivo} 
+                required>
+            </lightning-input>
+        </template>
+        <lightning-input 
+            type="checkbox" 
+            onchange={handleChange}
+            label="Marque esta casilla si desea solicitar ajustes en la cotización." 
+            name="solicitarAjustes" 
+            >
+        </lightning-input>          
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button
+            class="slds-button slds-m-left_x-small"
+            variant="brand"
+            label="Finalizar"
+            onclick={handleOptionClick}
+        ></lightning-button>
+        <lightning-button
+            class="slds-button"
+            variant="neutral"
+            label="Cancelar"
+            onclick={handleDismiss}
+        ></lightning-button>        
+    </lightning-modal-footer>
+  </template>

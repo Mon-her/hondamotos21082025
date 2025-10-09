@@ -3,7 +3,7 @@
     <fullName>Para_Etapas_Razon_de_no_compra_obligator</fullName>
     <active>true</active>
     <description>Razon de no compra obligatorio para etapas PC / PSI/ PSP</description>
-    <errorConditionFormula>AND($User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, !contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id), RecordType.Name ==&quot;Oportunidad Autos&quot;,
+    <errorConditionFormula>AND($User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, !contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id), RecordType.Name ==&quot;Oportunidad Autos&quot;,
 OR(
 TEXT( StageName )==&quot;PC&quot;,
 TEXT( StageName )==&quot;PSI&quot;,

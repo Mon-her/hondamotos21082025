@@ -4,7 +4,7 @@
     <active>true</active>
     <description>como telefóno, deben ser 7 numeros</description>
     <errorConditionFormula>AND(
-!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id),
+!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id),
 RecordType.Name &lt;&gt; &quot;Persona Jurídica&quot;,
 NOT(ISBLANK(Phone)),
 $Profile.Name &lt;&gt;  &quot;Gerente de ventas&quot; , 

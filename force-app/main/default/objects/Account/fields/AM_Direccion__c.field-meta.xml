@@ -8,8 +8,8 @@ TRIM(TEXT(AM_Via_principal__c) &amp;IF(ISNULL(AM_Numero_via_principal__c),&quot;
 */
 substitute( SUBSTITUTE( 
 TRIM(TEXT(AM_Via_principal__c) &amp; &quot; &quot; &amp; TEXT(AM_Numero_via_principal__c) &amp; AM_Literal_via_principal__c &amp; &quot; &quot; &amp; IF(AM_BIS__c = true, &quot;BIS&quot;, &quot;&quot;) &amp; &quot; &quot; &amp; TEXT(AM_Orientacion_via_principal__c) &amp; &quot; &quot; &amp; TEXT(AM_Numero_via_secundaria__c) &amp; &quot; &quot; &amp; AM_Literal_via_secundaria__c &amp; &quot; &quot; &amp; IF(AM_BIS2__c = true, &quot;BIS&quot;, &quot;&quot;) &amp; &quot; &quot; &amp; TEXT(AM_Orientacion_via_secundaria__c) &amp;&quot; &quot;&amp; AM_ID_cuadra__c &amp; &quot; &quot; &amp; AM_Complemento__c)
-,&apos;  &apos;,&apos; &apos;)
-,&apos;  &apos;,&apos; &apos;)</formula>
+,&#39;  &#39;,&#39; &#39;)
+,&#39;  &#39;,&#39; &#39;)</formula>
     <label>Dirección</label>
     <required>false</required>
     <trackHistory>false</trackHistory>

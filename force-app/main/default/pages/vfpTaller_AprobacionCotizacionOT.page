@@ -1,0 +1,242 @@
+<apex:page standardController="WorkOrder" extensions="Taller_AprobacionOrdenTrabajo" renderAs="pdf">
+<apex:stylesheet value="{!URLFOR($Resource.Taller_AprobacionOT_PDF)}" />
+    <head>
+  
+    </head>
+    
+    <table style="table-layout: fixed ; width=100%">
+        <tr>
+            <td><h2>Orden de trabajo: </h2></td>
+            <td><h2 style="color: blue;">{!WorkOrder.WorkOrderNumber}</h2></td>
+            <td align="right"><apex:image url="{!URLFOR($Resource.FanalcaLogoAzul)}" width="265" height="80"/></td>
+        </tr>
+    </table>
+    
+    <div style="{!IF( WorkOrder.Account.isPersonAccount == false, 'display:none', '')}" >
+        <table style="table-layout: fixed ; font-size:13px; width=100%">
+            <tr><th>Nombre de la cuenta</th>
+                <td><apex:outputText value="{!WorkOrder.Account.Name}"/></td>
+                <th>Nombre del contacto</th>
+                <td><apex:outputText value="{!WorkOrder.Contact.Name}"/></td>
+            </tr>
+            <tr><th>Dirección</th>
+                <td><apex:outputText value="{!WorkOrder.Account.AM_Direccion__c}"/></td>
+                <th>Teléfono de contacto</th>
+                <td><apex:outputText value="{!WorkOrder.Contact.MobilePhone}"/></td>
+            </tr>
+            <tr><th>Vehículo</th>
+                <td><apex:outputText value="{!WorkOrder.Asset.Name}"/></td>
+                <th>Correo electrónico de contacto</th>
+                <td><apex:outputText value="{!WorkOrder.Contact.Email}"/></td>
+            </tr>
+            
+            <tr>
+                <th>Responsable de pago</th>
+                <td><apex:outputText value="{!WorkOrder.responsableFacturar__r.Name}"/></td>
+                <th>Responsable de vehículo</th>
+                <td><apex:outputText value="{!WorkOrder.responsableVehiculo__r.Name}"/></td>
+            </tr>
+            <tr>
+                <th>Cuenta aseguradora</th>
+                <td><apex:outputText value="{!WorkOrder.cuentaAseguradora__r.Name}"/></td>
+                <th>Responsable aseguradora</th>
+                <td><apex:outputText value="{!WorkOrder.responsableAseguradora__r.Name}"/></td>
+            </tr>
+            <tr>
+                <th>Fecha de aprobación</th>
+                <td><apex:outputField value="{!WorkOrder.fechaAprobacionCliente__c}"/></td>
+                <th>Fecha de impresión</th>
+                <td><apex:outputText value=" {!NOW()}" /></td>
+            </tr>
+            <tr>
+                <th>Centro de servicio</th>
+                <td colspan="3">{!WorkOrder.ServiceTerritory.Name} ({!WorkOrder.ServiceTerritory.Street}, {!WorkOrder.ServiceTerritory.City})</td>
+            </tr>
+        </table>
+        
+    </div>
+    <div style="{!IF( WorkOrder.Account.isPersonAccount == true, 'display:none', '')}" >
+        <table style="table-layout: fixed ; font-size:13px; width=100%">
+            <tr>
+                <th>Nombre del contacto</th>
+                <td><apex:outputText value="{!WorkOrder.Contact.Name}"/></td>
+                <th>Teléfono de contacto</th>
+                <td><apex:outputText value="{!WorkOrder.Contact.MobilePhone}"/></td>
+            </tr>
+            <tr><th>Vehículo</th>
+                <td><apex:outputText value="{!WorkOrder.Asset.Name}"/></td>
+                <th>Correo electrónico de contacto</th>
+                <td><apex:outputText value="{!WorkOrder.Contact.Email}"/></td>
+            </tr>
+            <tr>
+                <th>Responsable de pago</th>
+                <td><apex:outputText value="{!WorkOrder.responsableFacturar__r.Name}"/></td>
+                <th>Responsable de vehículo</th>
+                <td><apex:outputText value="{!WorkOrder.responsableVehiculo__r.Name}"/></td>
+            </tr>
+            <tr>
+                <th>Cuenta aseguradora</th>
+                <td><apex:outputText value="{!WorkOrder.cuentaAseguradora__r.Name}"/></td>
+                <th>Responsable aseguradora</th>
+                <td><apex:outputText value="{!WorkOrder.responsableAseguradora__r.Name}"/></td>
+            </tr>
+            <tr>
+                <th>Fecha de aprobación</th>
+                <td><apex:outputField value="{!WorkOrder.LastModifiedDAte}"/></td>
+                <th>Fecha de impresión</th>
+                <td><apex:outputText value=" {!NOW()}" /></td>
+            </tr>
+            <tr>
+                <th>Centro de servicio</th>
+                <td colspan="3">{!WorkOrder.ServiceTerritory.Name} ({!WorkOrder.ServiceTerritory.Street}, {!WorkOrder.ServiceTerritory.City})</td>
+            </tr>
+        </table>
+        
+    </div>
+
+    <apex:form >
+        <apex:pageBlock >
+            <h3>
+                Trabajos a realizar
+            </h3>
+            <apex:pageBlockTable cellpadding="2" border="1" style="font-size:13px;" width="18.5cm" value="{!workOrder.WorkOrderLineItems}" var="lineItem">
+                <apex:column headerValue="Trabajo">
+                    <apex:outputText value="{!lineItem.PricebookEntry.Product2.Name}" />
+                </apex:column>
+                <apex:column headerValue="Precio">
+                    <apex:outputField value="{!lineItem.TotalPrice}"/>
+                    <apex:facet name="footer">
+                        <apex:outputField value="{!WorkOrder.GrandTotal}"/>
+                    </apex:facet>
+                </apex:column>
+                <apex:column headerValue="Duración">
+                    <apex:outputText value="{!lineItem.Duration}" /> - <apex:outputText value="{!lineItem.DurationType}" />
+                    <apex:facet name="footer">
+                        {!WorkOrder.Duration} {!WorkOrder.DurationType}
+                    </apex:facet>
+                </apex:column>         
+            </apex:pageBlockTable>
+            
+            
+        </apex:pageBlock>
+        
+        <apex:pageBlock >
+            <h3>
+                Productos a utilizar
+            </h3>
+            <apex:pageBlockTable cellpadding="2" border="1" style="font-size:13px;" width="18.5cm" value="{!workOrder.ProductsRequired}" var="lineItem">
+                
+                <apex:column headerValue="Referencia">
+                    <apex:outputText value="{!lineItem.Product2.ProductCode}" />
+                </apex:column>
+                
+                <apex:column headerValue="Nombre">
+                    <apex:outputText value="{!lineItem.nombreProducto__c}" />
+                </apex:column>
+                
+                
+                <apex:column headerValue="Familia">
+                    <apex:outputText value="{!lineItem.familiaProducto__c}" />
+                </apex:column>
+                
+                <apex:column headerValue="Tipo de trabajo">
+                    <apex:outputText value="{!lineItem.tipoTrabajo__r.Name}" />
+                </apex:column>
+                
+                <apex:column headerValue="Cantidad">
+                    <apex:outputText value="{!lineItem.QuantityRequired}" />
+                </apex:column>
+                
+                <apex:column headerClass="right-align" footerClass="right-align" headerValue="Precio" style="text-align:right;">
+                    <apex:outputField value="{!lineItem.Precio__c}"/>
+                </apex:column>
+                
+                 <apex:column headerClass="right-align" footerClass="right-align" headerValue="Sub Total" style="text-align:right;">
+                    <apex:outputField value="{!lineItem.Total__c}"/>
+                     <apex:facet name="footer">
+                         <apex:outputText style="text-align:right;" value="{0, Number, Currency}">
+                             <apex:param value="{!totalPagarProductos}" />
+                         </apex:outputText>
+                    </apex:facet>
+                </apex:column>
+                
+                
+                
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        
+        <apex:pageBlock >
+            <h3>
+                Productos adicionales
+            </h3>
+            <apex:pageBlockTable cellpadding="2" border="1" style="font-size:13px;" width="18.5cm" value="{!filteredAdditionalProducts}" var="lineItem">
+                
+                <apex:column headerValue="Referencia">
+                    <apex:outputText value="{!lineItem.referenciaProducto__c}" />
+                </apex:column>
+                
+                <apex:column headerValue="Nombre">
+                    <apex:outputText value="{!lineItem.nombreProductoAdicional__c}" />
+                </apex:column>
+                
+                <apex:column headerValue="Familia">
+                    <apex:outputText value="{!lineItem.familiaProducto__c}" />
+                </apex:column>
+                
+                <apex:column headerValue="Cantidad">
+                    <apex:outputText value="{!lineItem.cantidadProductoAdicional__c}" />
+                </apex:column>
+                
+                <apex:column headerClass="right-align" footerClass="right-align" headerValue="Precio" style="text-align:right;">
+                    <apex:outputField value="{!lineItem.Precio__c}"/>
+                </apex:column>
+                
+                <apex:column headerClass="right-align" footerClass="right-align" headerValue="Sub Total" style="text-align:right;">
+                    <apex:outputField value="{!lineItem.totalProductoAdicional__c}"/>
+                     <apex:facet name="footer">
+                         <apex:outputText style="text-align:right;" value="{0, Number, Currency}">
+                             <apex:param value="{!workOrder.Total_productos_adicionales__c}" />
+                         </apex:outputText>
+                    </apex:facet>
+                </apex:column>
+                
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        
+    </apex:form>
+    <br />
+   
+    <table style="table-layout: fixed ; font-size:13px; width=100%; text-align:right;">
+        
+        <tr><td></td>
+            <th>Total en Servicios</th>
+            <td>
+                <apex:outputField value="{!WorkOrder.GrandTotal}"/>
+            </td>
+            
+        </tr>
+        <tr><td></td>
+            <th>Total en Productos</th>
+            <td>
+                <apex:outputText value="$ {0, Number, ###,###,###.00}">
+                    <apex:param value="{!totalPagarProductos}" />
+                </apex:outputText>
+            </td>
+            
+        </tr>
+        <tr><td></td>
+            <th>Total en Productos adicionales</th>
+            <td>
+                <apex:outputField value="{!workOrder.Total_productos_adicionales__c}"/>
+            </td>
+        </tr>
+        <tr><td></td>
+            <th>Gran Total</th>
+            <td>
+                <apex:outputText value="$ {0, Number,###,###,###.00}">
+                    <apex:param value="{!totalPagarProductosServicios}" />
+                </apex:outputText>
+            </td>
+        </tr>
+    </table>
+</apex:page>

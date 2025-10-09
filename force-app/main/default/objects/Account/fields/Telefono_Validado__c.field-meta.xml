@@ -3,6 +3,7 @@
     <fullName>Telefono_Validado__c</fullName>
     <defaultValue>false</defaultValue>
     <description>Usado para indicar que el teléfono ya fue validado por el web service</description>
+    <externalId>false</externalId>
     <label>Teléfono Validado</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Concesionario__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
+    <externalId>false</externalId>
     <label>Concesionario</label>
     <referenceTo>Concesionario__c</referenceTo>
     <relationshipLabel>Oportunidades</relationshipLabel>

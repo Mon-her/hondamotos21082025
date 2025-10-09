@@ -1,0 +1,79 @@
+<template>
+    <lightning-card title="Enviar Pedido a UNOEE" icon-name="utility:connected_apps">
+        <div class="slds-p-around_medium">
+            <template if:true={order.data}>
+                <template if:true={isDraft}>
+                    <div class="slds-grid slds-grid_align-spread slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+                            <p class="slds-text-body_regular slds-m-bottom_medium">
+                                <lightning-icon icon-name="utility:output" size="small" class="slds-m-right_x-small"></lightning-icon>
+                                Presione el botón para enviar este pedido al sistema UNOEE.
+                            </p>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-text-align_right">
+                            <lightning-button
+                                variant="brand"
+                                label={buttonLabel}
+                                title="Enviar pedido a UNOEE"
+                                onclick={handleSendOrder}
+                                disabled={isButtonDisabled}
+                                class="slds-float_right">
+                            </lightning-button>
+                        </div>
+                    </div>
+
+                    <template if:true={isLoading}>
+                        <div class="slds-grid slds-grid_align-center slds-m-top_medium">
+                            <lightning-spinner alternative-text="Procesando" size="small"></lightning-spinner>
+                            <span class="slds-m-left_small slds-text-color_weak">Enviando pedido a UNOEE...</span>
+                        </div>
+                    </template>
+                </template>
+                
+                <template if:false={isDraft}>
+                    <div class="slds-box slds-theme_success">
+                        <div class="slds-media">
+                            <div class="slds-media__figure">
+                                <lightning-icon icon-name="utility:success" size="small" class="slds-icon-text-success"></lightning-icon>
+                            </div>
+                            <div class="slds-media__body">
+                                <h3 class="slds-text-heading_small">Pedido ya enviado</h3>
+                                <p>Este pedido ya fue enviado a UNOEE. Estado actual: <strong class="slds-text-color_success">{status}</strong></p>
+                                <p class="slds-m-top_x-small slds-text-color_weak">
+                                    <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                                    No es necesario volver a enviarlo.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+            
+            <template if:true={order.error}>
+                <div class="slds-box slds-theme_error">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:error" size="small" class="slds-icon-text-error"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <h3 class="slds-text-heading_small">Error de carga</h3>
+                            <p>No se pudo cargar la información del pedido. Por favor, intente nuevamente.</p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={order.data}>
+                <div class="slds-m-top_medium slds-border_top slds-p-top_small">
+                    <ul class="slds-list_dotted">
+                        <li>Número de pedido: <strong>{orderNumber}</strong></li>
+                        <li>Estado actual: <strong>{status}</strong></li>
+                        <template if:true={erpId}>
+                            <li>ID ERP: <strong>{erpId}</strong></li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

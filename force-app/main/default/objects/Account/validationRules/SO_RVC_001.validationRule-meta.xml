@@ -5,7 +5,7 @@
     <description>Si selecciona SI , debe ingresar la direccion correctamente
 SO_RVC_001</description>
     <errorConditionFormula>AND (
-!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id),
+!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id),
   $User.AO_BypassApex__c = false, 
 RecordType.Name = &quot;Persona natural&quot;,
 TEXT(Creacion_cliente_para_facturacion__c) = &quot;SI&quot;,

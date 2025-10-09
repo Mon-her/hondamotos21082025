@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Politicas_Cumplimiento__c</fullName>
+    <externalId>false</externalId>
+    <label>Politicas Cumplimiento</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Cliente Cumple con Política</fullName>
+                <default>false</default>
+                <label>Cliente Cumple con Política</label>
+            </value>
+            <value>
+                <fullName>Pendiente Validación Cumplimiento</fullName>
+                <default>false</default>
+                <label>Pendiente Validación Cumplimiento</label>
+            </value>
+            <value>
+                <fullName>Pendiente Validación Cumplimiento Posterior</fullName>
+                <default>false</default>
+                <label>Pendiente Validación Cumplimiento Posterior</label>
+            </value>
+            <value>
+                <fullName>Validación Cumplimiento Manual</fullName>
+                <default>false</default>
+                <label>Validación Cumplimiento Manual</label>
+            </value>
+            <value>
+                <fullName>Validación Cumplimiento Satisfactoria</fullName>
+                <default>false</default>
+                <label>Validación Cumplimiento Satisfactoria</label>
+            </value>
+            <value>
+                <fullName>Validación Cumplimiento no Satisfactoria</fullName>
+                <default>false</default>
+                <label>Validación Cumplimiento no Satisfactoria</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

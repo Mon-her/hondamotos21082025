@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Tiene_Hijos__c</fullName>
+    <externalId>false</externalId>
     <inlineHelpText>Recuerda registrar la información del parentesco en sección relación familiar</inlineHelpText>
     <label>¿Tiene Hijos?</label>
     <required>false</required>

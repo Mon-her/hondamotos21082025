@@ -3,6 +3,7 @@
     <fullName>Cuenta_Clave__c</fullName>
     <defaultValue>&quot;NO&quot;</defaultValue>
     <description>Cuenta Clave son las cuentas que no deben ser modificadas porque impactan informacion sensible en los entornos integrados, por ejemplo Fanalca S.A.</description>
+    <externalId>false</externalId>
     <inlineHelpText>Cuenta Clave son las cuentas que no deben ser modificadas porque impactan informacion sensible en los entornos integrados, por ejemplo Fanalca S.A.</inlineHelpText>
     <label>Cuenta Clave</label>
     <required>false</required>

@@ -4,7 +4,7 @@
     <active>true</active>
     <description>Regla de validacion donde se impide la modificacion de cuentas claves como Fanalca S.A.</description>
     <errorConditionFormula>AND(
-!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id), $Profile.Name &lt;&gt; &quot;Administrador del sistema autos&quot;,
+!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id), $Profile.Name &lt;&gt; &quot;Administrador del sistema autos&quot;,
 TEXT(Cuenta_Clave__c) = &quot;SI&quot;,
 $Profile.Name &lt;&gt; &quot;Integraciones&quot;,
 OR(

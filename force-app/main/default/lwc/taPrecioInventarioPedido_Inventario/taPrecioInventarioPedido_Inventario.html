@@ -1,0 +1,62 @@
+<!-- CHG-027 | Inventario — estados claros + panel diagnóstico -->
+<template>
+    <div class="pad">
+        <template if:true={loading}>
+            <div class="mt">
+                <lightning-spinner alternative-text="Consultando UNOEE..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="mt slds-text-color_error">
+                <lightning-formatted-text value={errorMessage}></lightning-formatted-text>
+            </div>
+        </template>
+
+        <template if:false={loading}>
+            <template if:true={hasMissing}>
+                <div class="mt">
+                    <h3 class="section">Productos sin inventario</h3>
+                    <div class="table-wrap">
+                        <lightning-datatable key-field="id" data={missingRows} columns={missingColumns}
+                            hide-checkbox-column show-row-number-column>
+                        </lightning-datatable>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={hasOtherWarehouses}>
+                <div class="mt">
+                    <h3 class="section">Disponibles en otras bodegas</h3>
+                    <div class="table-wrap">
+                        <lightning-datatable key-field="id" data={otherWarehouses} columns={otherWhColumns}
+                            hide-checkbox-column show-row-number-column>
+                        </lightning-datatable>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={allInStock}>
+                <div class="mt">
+                    <lightning-icon icon-name="utility:success" alternative-text="OK" title="OK"></lightning-icon>
+                    <span class="ok"> Todos los productos tienen inventario.</span>
+                </div>
+            </template>
+
+            <template if:true={showEmptyState}>
+                <div class="mt"><lightning-formatted-text value="Aún no hay resultados."></lightning-formatted-text></div>
+            </template>
+
+            <!-- Panel de diagnóstico -->
+            <template if:true={showDiag}>
+                <div class="mt slds-box slds-theme_alert-texture">
+                    <div><strong>Status:</strong> <lightning-formatted-text value={statusCode}></lightning-formatted-text> — <lightning-formatted-text value={statusMessage}></lightning-formatted-text></div>
+                    <div class="mt"><strong>orderId:</strong> <lightning-formatted-text value={orderId}></lightning-formatted-text></div>
+                    <div><strong>warehouse:</strong> <lightning-formatted-text value={warehouseCode}></lightning-formatted-text></div>
+                    <div class="mt"><strong>raw result:</strong></div>
+                    <pre style="white-space:pre-wrap; max-height:18rem; overflow:auto;">{rawResult}</pre>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Usted_ve_su_automovil_como__c</fullName>
+    <externalId>false</externalId>
     <label>Actividades con las que se relaciona</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

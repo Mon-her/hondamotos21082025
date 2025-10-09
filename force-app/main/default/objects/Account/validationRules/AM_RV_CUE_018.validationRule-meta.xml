@@ -6,8 +6,8 @@
 AM_RV_CUE_018</description>
     <errorConditionFormula>AND
 (
-!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id),
-!contains(&apos;Administrador del sistema System Administrator&apos;,$Profile.Name), $Profile.Name &lt;&gt; &quot;Administrador del sistema autos&quot;,
+!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id),
+!contains(&#39;Administrador del sistema System Administrator&#39;,$Profile.Name), $Profile.Name &lt;&gt; &quot;Administrador del sistema autos&quot;,
        $User.AO_BypassApex__c = false, 
 OR(
  CONTAINS(PersonEmail,  &quot;notengocorreo&quot;),

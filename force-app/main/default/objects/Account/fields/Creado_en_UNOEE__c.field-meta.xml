@@ -3,6 +3,7 @@
     <fullName>Creado_en_UNOEE__c</fullName>
     <defaultValue>false</defaultValue>
     <description>Esta casilla se marca cuando se confirma que el registro existe en UNOEE.</description>
+    <externalId>false</externalId>
     <label>Creado en UNOEE</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

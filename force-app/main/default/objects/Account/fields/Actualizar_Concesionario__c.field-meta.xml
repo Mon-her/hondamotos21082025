@@ -3,6 +3,7 @@
     <fullName>Actualizar_Concesionario__c</fullName>
     <defaultValue>false</defaultValue>
     <description>Ocupado para que al marcarse se envíe a sap a actualizar la cuenta.</description>
+    <externalId>false</externalId>
     <label>Actualizar Concesionario</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

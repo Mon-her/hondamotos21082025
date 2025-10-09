@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Popup_fecha_de_cierre__c</fullName>
+    <externalId>false</externalId>
     <formula>AND(
- TEXT(StageName )  &lt;&gt;  &apos;Vendida&apos;   &amp;&amp;  TEXT(StageName )  &lt;&gt;  &apos;Perdida&apos; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &apos;P4&apos; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &apos;P5&apos; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &apos;PSI&apos; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &apos;PC&apos; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &apos;PSP&apos; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &apos;PU&apos;,
+ TEXT(StageName )  &lt;&gt;  &#39;Vendida&#39;   &amp;&amp;  TEXT(StageName )  &lt;&gt;  &#39;Perdida&#39; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &#39;P4&#39; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &#39;P5&#39; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &#39;PSI&#39; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &#39;PC&#39; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &#39;PSP&#39; &amp;&amp;  TEXT(StageName )  &lt;&gt;  &#39;PU&#39;,
  Fecha_cierre_atrasada__c  &lt; 1
 )</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>

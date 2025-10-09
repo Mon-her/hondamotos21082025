@@ -8,7 +8,7 @@
  Fecha_de_creacion__c  &gt; DATE(2022,01,01) ,
 NOT(ISBLANK(VIN__c)),
 RecordType_Name__c =&quot;Oportunidad Autos&quot;,
-NOT(REGEX( VIN__c ,&apos;[A-Z]{2}-[0-9]{5}&apos;))
+NOT(REGEX( VIN__c ,&#39;[A-Z]{2}-[0-9]{5}&#39;))
 )</errorConditionFormula>
     <errorMessage>El vin debe tener este formato VH-##### Ejemplo VH-00123</errorMessage>
 </ValidationRule>

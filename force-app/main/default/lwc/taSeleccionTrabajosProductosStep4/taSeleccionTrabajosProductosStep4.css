@@ -1,0 +1,9 @@
+/* En el CSS de cada step */
+:host{ display:block; }
+.section-pad{ padding: .75rem; }
+@media (min-width: 768px){ .section-pad{ padding: 1rem 1.25rem; } }
+
+.table-wrap{ max-height: 60vh; overflow: auto; }
+
+/* Columnas largas: permitir saltos en móvil */
+.force-wrap td, .force-wrap .slds-truncate{ white-space: normal; }

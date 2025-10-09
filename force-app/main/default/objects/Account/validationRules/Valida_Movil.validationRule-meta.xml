@@ -5,7 +5,7 @@
     <description>Debe ser igual a 10 caracteres numéricos e iniciar con un 3, No debe contener una serie de números consecutivos ascendente y/o descendente, por ejemplo: 1234567, 7654321, 2345678, 9876543. (Hasta 7 caracteres)</description>
     <errorConditionFormula>AND
 (
-!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id),
+!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id),
 $User.AO_BypassApex__c = false,
 IF(
 AND(

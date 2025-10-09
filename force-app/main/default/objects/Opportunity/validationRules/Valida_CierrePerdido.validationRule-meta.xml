@@ -5,7 +5,7 @@
     <errorConditionFormula>/*
 AND(TEXT(StageName)=&quot;Perdida&quot;,  NOT(ISNULL(N_mero_de_factura__c)), $User.LastName&lt;&gt;&quot;Integraciones&quot;  )
 */
-Text(StageName)==&apos;Perdida&apos; &amp;&amp; !isBlank(N_mero_de_factura__c) &amp;&amp; $User.LastName != &apos;Integraciones&apos; &amp;&amp; $Profile.Name &lt;&gt; &quot;Administrador del sistema&quot;
+Text(StageName)==&#39;Perdida&#39; &amp;&amp; !isBlank(N_mero_de_factura__c) &amp;&amp; $User.LastName != &#39;Integraciones&#39; &amp;&amp; $Profile.Name &lt;&gt; &quot;Administrador del sistema&quot;
 &amp;&amp; $User.Username&lt;&gt;&quot;admin@fanalca.com&quot;</errorConditionFormula>
     <errorMessage>Cuando existe una factura solo el sistema puede marcar perdida la oportunidad.</errorMessage>
 </ValidationRule>

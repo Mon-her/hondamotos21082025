@@ -6,9 +6,9 @@
 AM_RV_CUE_021</description>
     <errorConditionFormula>AND 
 (
-!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id), $Profile.Name &lt;&gt; &quot;Administrador del sistema autos&quot;,
-	NOT(REGEX(  PersonEmail  ,&apos;([a-zA-Z0-9_\\-\\.]+){2,40}@((\\[a-z]{1,3}\\.[a-z]{1,3}\\.[a-z]{1,3}\\.)|(([a-zA-Z0-9\\-]+\\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})&apos;)),
-	RecordType.DeveloperName = &apos;AM_CUE_Persona_natural&apos;,
+!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id), $Profile.Name &lt;&gt; &quot;Administrador del sistema autos&quot;,
+	NOT(REGEX(  PersonEmail  ,&#39;([a-zA-Z0-9_\\-\\.]+){2,40}@((\\[a-z]{1,3}\\.[a-z]{1,3}\\.[a-z]{1,3}\\.)|(([a-zA-Z0-9\\-]+\\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})&#39;)),
+	RecordType.DeveloperName = &#39;AM_CUE_Persona_natural&#39;,
  TEXT( Desea_recibir_Correo_Electronico__c )==&quot;Si&quot;
 )</errorConditionFormula>
     <errorDisplayField>PersonEmail</errorDisplayField>

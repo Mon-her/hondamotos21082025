@@ -1,0 +1,98 @@
+<template>
+    <lightning-card title={title} class="slds-p-around_none">
+        <div class="slds-p-horizontal_medium slds-p-top_small">
+            <!-- Header -->
+            <template if:true={hasHeader}>
+                <div class="slds-grid slds-wrap slds-m-bottom_small">
+                    <div class="slds-size_1-of-2">
+                            <li><strong>Número de Pre OT:</strong> {headerData.preOtNumber}</li>
+                            <li><strong>Estado de Pre OT:</strong> {headerData.preOtStatus}</li>
+                            <li><strong>Atención prioritaria:</strong> {headerData.isPriority}</li>
+                            <li><strong>Clase de OT:</strong> {headerData.workOrderClass}</li>
+                            <li><strong>Categoría de Servicio:</strong> {headerData.serviceCategory}</li>
+                    </div>
+                    <div class="slds-size_1-of-2">
+                            <li><strong>Nombre de Vehículo:</strong> {headerData.vehicleName}</li>
+                            <li><strong>Línea (Modelo):</strong> {headerData.modelLine}</li>
+                            <li><strong>Taller:</strong> {headerData.tallerName}</li>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Trabajo principal -->
+            <div class="slds-m-vertical_small">
+                <h3 class="slds-text-title_caps slds-m-bottom_x-small">Trabajo principal</h3>
+                <lightning-datatable
+                    key-field="Id"
+                    data={mainWorkTypeRows}
+                    columns={mainColumns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+
+            <!-- Trabajos secundarios -->
+            <div class="slds-m-vertical_small">
+                <h3 class="slds-text-title_caps slds-m-bottom_x-small">Trabajos secundarios</h3>
+                <lightning-datatable
+                    key-field="Id"
+                    data={summary.trabajosSecundariosList}
+                    columns={secColumns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+
+            <!-- Trabajos de campaña -->
+            <div class="slds-m-vertical_small">
+                <h3 class="slds-text-title_caps slds-m-bottom_x-small">Trabajos de campaña</h3>
+                <lightning-datatable
+                    key-field="Id"
+                    data={campaignRows}
+                    columns={secColumns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+
+            <!-- Productos adicionales -->
+            <div class="slds-m-vertical_small">
+                <h3 class="slds-text-title_caps slds-m-bottom_x-small">Productos adicionales</h3>
+                <lightning-datatable
+                    key-field="rowKey"
+                    data={productRows}
+                    columns={productColumns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+
+            <!-- Totales -->
+            <div class="slds-align_absolute-center slds-m-top_small slds-text-title_bold">
+                <span>Duración total: {totals.totalDuration} minutos</span>
+                <span class="slds-m-left_large">Costo total: {totals.totalCost}</span>
+            </div>
+        </div>
+
+        <!-- Botonera -->
+        <div class="slds-card__footer slds-grid slds-grid_align-spread slds-p-around_small">
+            <lightning-button label="Anterior" onclick={handlePrevious}></lightning-button>
+            <div>
+                <template if:true={seeGoWOButton}>
+                    <lightning-button
+                        class="slds-m-right_small"
+                        label="Ver Orden de Trabajo"
+                        onclick={gotoWorkOrder}>
+                    </lightning-button>
+                </template>
+                <lightning-button
+                    class="slds-m-right_small"
+                    label="Abrir Evidencias"
+                    onclick={gotoEvidencias}>
+                </lightning-button>
+                <lightning-button
+                    variant="brand"
+                    label={finalizeLabel}
+                    onclick={handleFinalize}
+                    disabled={isBusy}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

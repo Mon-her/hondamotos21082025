@@ -1,0 +1,11 @@
+.container{ max-width: 100%; }
+.progress-wrap{ margin-bottom: .75rem; }
+.footer-actions{ display: flex; justify-content: space-between; margin-top: .75rem; }
+.scroll-section{ max-height: 68vh; overflow: auto; }
+.modal-pre { max-height: 16rem; overflow: auto; }
+
+/* Responsive: reducir espacios en móvil */
+@media (max-width: 480px){
+  .container{ padding: .75rem !important; }
+  .footer-actions{ position: sticky; bottom: 0; background: var(--lwc-colorBackground, #fff); padding: .5rem 0; }
+}

@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Alerta_Usado_Separado__c</fullName>
     <defaultValue>false</defaultValue>
+    <externalId>false</externalId>
     <label>Alerta Usado Separado</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

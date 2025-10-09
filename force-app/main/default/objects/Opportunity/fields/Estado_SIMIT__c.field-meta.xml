@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Estado_SIMIT__c</fullName>
+    <externalId>false</externalId>
+    <label>Estado SIMIT</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Cliente con multas.</fullName>
+                <default>false</default>
+                <label>Cliente con multas.</label>
+            </value>
+            <value>
+                <fullName>Cliente con comparendos.</fullName>
+                <default>false</default>
+                <label>Cliente con comparendos.</label>
+            </value>
+            <value>
+                <fullName>Cliente con acuerdo de pago multas.</fullName>
+                <default>false</default>
+                <label>Cliente con acuerdo de pago multas.</label>
+            </value>
+            <value>
+                <fullName>Cliente con Multa Aprobado.</fullName>
+                <default>false</default>
+                <label>Cliente con Multa Aprobado.</label>
+            </value>
+            <value>
+                <fullName>Cliente Aprobado SIMIT.</fullName>
+                <default>false</default>
+                <label>Cliente Aprobado SIMIT.</label>
+            </value>
+            <value>
+                <fullName>Consulta SIMIT en proceso.</fullName>
+                <default>false</default>
+                <label>Consulta SIMIT en proceso.</label>
+            </value>
+            <value>
+                <fullName>Fallo en consulta SIMIT.</fullName>
+                <default>false</default>
+                <label>Fallo en consulta SIMIT.</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

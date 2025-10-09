@@ -3,7 +3,7 @@
     <fullName>Valida_RazonNoCompra_OtraMarca</fullName>
     <active>true</active>
     <description>En caso de que alguno de los siguientes valores en el campo “Razón de no compra” sea seleccionado: cualquier valor con terminación otra marca, Precio Retoma, Mejor experiencia en Prueba de Manejo, Mejores opciones de Póliza todo riesgo, Mejores tiempos de</description>
-    <errorConditionFormula>AND( $User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, !contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id), RecordType.Name ==&quot;Oportunidad Autos&quot;, TEXT(  StageName )==&quot;PC&quot;,
+    <errorConditionFormula>AND( $User.Username&lt;&gt;&quot;admin@fanalca.com&quot;, !contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id), RecordType.Name ==&quot;Oportunidad Autos&quot;, TEXT(  StageName )==&quot;PC&quot;,
 OR( 
 CONTAINS(TEXT( Razon_de_no_compra__c ), &quot;otra marca&quot;), 
 TEXT( Razon_de_no_compra__c )==&quot;Precio de retoma&quot;,

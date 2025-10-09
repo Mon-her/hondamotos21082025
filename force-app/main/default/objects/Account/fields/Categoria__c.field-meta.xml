@@ -3,6 +3,7 @@
     <fullName>Categoria__c</fullName>
     <defaultValue>&quot;Prospecto&quot;</defaultValue>
     <description>Categoría de cliente con respecto a la cantidad de vehículos que posee.</description>
+    <externalId>false</externalId>
     <label>Categoría del cliente</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

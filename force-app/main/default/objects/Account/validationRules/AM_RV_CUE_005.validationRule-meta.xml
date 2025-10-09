@@ -5,7 +5,7 @@
     <description>No permitir números consecutivos como Otro telefóno, deben ser 7 numeros</description>
     <errorConditionFormula>AND
 (
-!contains(&apos;Administrador del sistema System Administrator&apos;,$Profile.Name),
+!contains(&#39;Administrador del sistema System Administrator&#39;,$Profile.Name),
        $User.AO_BypassApex__c = false, 
 OR
 (

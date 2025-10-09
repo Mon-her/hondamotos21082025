@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Pagador__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
+    <externalId>false</externalId>
     <label>Pagador</label>
     <referenceTo>Account</referenceTo>
     <relationshipLabel>Oportunidades (Pagador)</relationshipLabel>

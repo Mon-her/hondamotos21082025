@@ -3,10 +3,10 @@
     <fullName>Valida_cambio_de_etapa_manualmente_P4_P5</fullName>
     <active>true</active>
     <errorConditionFormula>OR(
-AND( !contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id), RecordType.Name == &quot;Oportunidad Autos&quot;,  $User.AO_BypassApex__c = false, $Profile.Name &lt;&gt; &apos;Integraciones&apos;, $Profile.Name &lt;&gt; &apos;Administrador del sistema&apos;, $Profile.Name &lt;&gt; &apos;Administrador del sistema autos&apos;,ISCHANGED(StageName),
+AND( !contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id), RecordType.Name == &quot;Oportunidad Autos&quot;,  $User.AO_BypassApex__c = false, $Profile.Name &lt;&gt; &#39;Integraciones&#39;, $Profile.Name &lt;&gt; &#39;Administrador del sistema&#39;, $Profile.Name &lt;&gt; &#39;Administrador del sistema autos&#39;,ISCHANGED(StageName),
 TEXT( StageName )==&quot;P5&quot;
 ),
-AND( !contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id), RecordType.Name == &quot;Oportunidad Autos&quot;, $User.AO_BypassApex__c = false, $Profile.Name &lt;&gt; &apos;Integraciones&apos;, $Profile.Name &lt;&gt; &apos;Administrador del sistema&apos;,$Profile.Name &lt;&gt; &apos;Administrador del sistema autos&apos;,$Profile.Name &lt;&gt; &apos;Administrativo autos&apos;, ISCHANGED(StageName),
+AND( !contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id), RecordType.Name == &quot;Oportunidad Autos&quot;, $User.AO_BypassApex__c = false, $Profile.Name &lt;&gt; &#39;Integraciones&#39;, $Profile.Name &lt;&gt; &#39;Administrador del sistema&#39;,$Profile.Name &lt;&gt; &#39;Administrador del sistema autos&#39;,$Profile.Name &lt;&gt; &#39;Administrativo autos&#39;, ISCHANGED(StageName),
 TEXT( StageName )==&quot;P4&quot;)
 )
 &amp;&amp; $User.Username&lt;&gt;&quot;admin@fanalca.com&quot;</errorConditionFormula>

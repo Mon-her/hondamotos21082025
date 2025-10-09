@@ -1,0 +1,235 @@
+<template>
+    <!--<template lwc:if={saving}> <lightning-spinner alternative-text="Loading" size="x-medium"></lightning-spinner></template> 
+    <template lwc:else>-->
+
+    <!--ESTO ES SOLO PARA REVISAR LA INFO: 
+        num ot:                 {wo.Num_OT} ---
+        atencion prioritaria:   {wo.atencionPrioritaria} ---
+        responsable pago:       {wo.responsablePago} ---
+        cuenta aseguradora:     {wo.cuentaAseguradora} ---
+        clase ot - garantia:    {wo.claseOT} ---
+        vehiculo id:            {wo.vehiculo} ---
+        atencion_prioritaria:   {atencion_prioritaria} ---
+        responsables:           {responsables} ---
+        resp_facturar:          {resp_facturar} ---
+        resp_pago:              {resp_pago} ---
+        resp_aseguradora:       {resp_aseguradora} ---
+        resp_vehiculo:          {resp_vehiculo} ---
+        garantia activa:        {vehiculo.garantia_activa} ---
+        aplica garantia:        {aplica_garantia} ---
+        aviso garantia:         {aviso_garantia} ---
+        por siniestro:          {por_siniestro} ---
+        propietario natural:    {propietario_natural} ---
+    -->       
+    <!-- NO ES DE ATENCIÓN PRIORITARIA -->
+
+    <template if:true={wo}>
+        <div class="c-container slds-p-around_medium slds-text-color_weak">
+            <lightning-card title="Selección de Responsables" icon-name="standard:work_order">
+
+                <!-- Using the if:true directive we will conditionaly show/hide the spinner -->
+                <div if:true={saving} style="height: 200px; position:relative">
+                    <lightning-spinner variant="base" size="medium" alternative-text="Loading" ></lightning-spinner>
+                </div>
+
+
+                <div if:false={saving}>
+                    <template if:false={atencion_prioritaria}>
+                        <template if:true={aviso_garantia}>
+                            <template if:true={garantia_fab_vencida}>
+                                <div class="contenedor slds-m-vertical_small slds-size_2-of-2 slds-align_absolute-center ">
+                                    <div><h1 class="slds-text-heading_medium slds-align_absolute-center">Garantía Vencida</h1></div>                        
+                                    <div><p class="slds-text-body_small slds-align_absolute-center">La fecha de vencimiento de la garantía de fábrica fue {vehiculo.fecha_vencimiento_gf}</p></div>                        
+                                </div>
+                            </template>
+                            <template if:true={garantia_mant_vencida}>
+                                <div class="contenedor slds-m-vertical_small slds-size_2-of-2 slds-align_absolute-center ">
+                                    <div><h1 class="slds-text-heading_medium slds-align_absolute-center">Garantía Vencida</h1></div>                        
+                                    <div><p class="slds-text-body_small slds-align_absolute-center">La fecha de vencimiento de la garantía de mantenimiento fue {vehiculo.fecha_vencimiento_gm}</p></div>                        
+                                </div>
+                            </template>
+                        </template>
+                        
+                        <template if:false={aviso_garantia}>
+                            <template if:false={responsables}>
+                                <lightning-layout multiple-rows="true">
+                                    <!-- RESPONSABLE DE FACTURAR-->
+                                    <template if:false={resp_facturar}>
+                                        <div class="contenedor slds-m-around_xxx-small slds-size_2-of-2">
+                                            <div><h1 class="slds-p-around_x-small slds-text-heading_small slds-align_absolute-center">Responsable de Factura</h1></div>                                            
+                                            <lightning-layout-item class="slds-p-around_xx-small slds-m-top_small slds-size_2-of-2 slds-border_top">                                       
+                                                <lightning-radio-group name="RespFacturaSiNo"
+                                                                        label="¿El propietario del vehículo es responsable de la factura?"
+                                                                        options={optionsSiNo}
+                                                                        value={Respuesta_si_no}
+                                                                        type="radio"
+                                                                        onchange={handleChangeSiNo_prop_resp_fact}
+                                                                        required
+                                                                        lwc:ref="RespFacturaSiNo"
+                                                                        message-when-value-missing="Seleccione una opción">
+                                                </lightning-radio-group>                                        
+                                            </lightning-layout-item>
+                                            <template if:false={prop_resp_fact}> <!-- SÍ SE ELIGE NO  -->
+                                                <lightning-layout-item class="slds-p-around_xx-small slds-m-top_small slds-size_2-of-2 slds-border_top">
+                                                    <div class="header-column " >
+                                                        <c-lookup                                            
+                                                            errors={errors}
+                                                            onsearch={handleLookupSearch_Cuenta}
+                                                            onselectionchange={handleLookupSelectionChange_RespFacturar}
+                                                            label="Responsable de Factura"
+                                                            placeholder="Seleccione una cuenta"
+                                                            is-multi-entry={isMultiEntry}
+                                                            new-record-options={newRecordOptions}
+                                                            required
+                                                        ></c-lookup>
+                                                    </div>
+                                                </lightning-layout-item>
+                                            </template>
+                                        </div>
+                                    </template>
+
+                                    <!-- RESPONSABLE DE PAGO-->
+                                    <template if:false={resp_pago}>
+                                        <lightning-layout-item class="slds-p-around_xx-small slds-m-top_small slds-size_2-of-2">
+                                            <template if:false={propietario_natural}> <!-- SÍ VEHICULO.CUENTA RT ES JURIDICO -->
+                                                <lightning-layout-item class="slds-p-around_xx-small slds-m-top_small slds-size_2-of-2">
+                                                    <template if:true={ExistenContactosPropietario}>
+                                                    <div class="contenedor slds-m-around_xxx-small slds-size_2-of-2">
+                                                        <div><h1 class="slds-p-around_x-small slds-text-heading_small slds-align_absolute-center">Responsable de Pago</h1></div>                                                  
+                                                        <lightning-datatable
+                                                            key-field="Id"
+                                                            data={contactos_propietario_juridico}
+                                                            columns={columnsContacto}
+                                                            onrowselection={handleRowRespPago}
+                                                            single-row-selection-mode=true
+                                                            max-row-selection="1"
+                                                            class="slds-scrollable_y">
+                                                        </lightning-datatable> 
+                                                    </div>
+                                                </template>    
+                                                </lightning-layout-item>    
+                                            </template>
+                                        </lightning-layout-item>
+                                    </template>
+
+                                    <!-- RESPONSABLE DE ASEGURADORA-->
+                                    <template if:true={por_siniestro}>
+                                        <template if:false={resp_aseguradora}>
+                                            <lightning-layout-item class="slds-p-around_xx-small slds-m-top_small slds-size_2-of-2">
+                                                <template if:true={ExistenContactosAseguradora}>
+                                                    <div class="contenedor slds-m-around_xxx-small slds-size_2-of-2">
+                                                        <div><h1 class="slds-p-around_x-small slds-text-heading_small slds-align_absolute-center">Responsable de la Aseguradora</h1></div>                                                  
+                                                        <lightning-datatable
+                                                            key-field="Id"
+                                                            data={contactos_cuentaAseguradora}
+                                                            columns={columnsContacto}
+                                                            onrowselection={handleRowRespAseguradora}
+                                                            single-row-selection-mode=true
+                                                            max-row-selection="1"
+                                                            class="slds-scrollable_y">
+                                                        </lightning-datatable> 
+                                                    </div>
+                                                </template>
+                                            </lightning-layout-item>
+                                        </template>
+                                    </template>
+
+                                    <!-- RESPONSABLE DE VEHÍCULO-->
+                                    <template if:false={resp_vehiculo}>
+                                        <template if:false={propietario_natural}><!-- SÍ VEHICULO.CUENTA RT ES JURIDICO -->
+                                            <lightning-layout-item class="slds-p-around_xx-small slds-m-top_small slds-size_2-of-2">
+                                                <template if:true={ExistenContactosPropietario}>
+                                                    <div class="contenedor slds-m-around_xxx-small slds-size_2-of-2">
+                                                        <div><h1 class="slds-p-around_x-small slds-text-heading_small slds-align_absolute-center">Responsable del Vehículo</h1></div>                                                  
+                                                        <lightning-datatable
+                                                            key-field="Id"
+                                                            data={contactos_propietario_juridico}
+                                                            columns={columnsContacto}
+                                                            onrowselection={handleRowRespVehiculo}
+                                                            single-row-selection-mode=true
+                                                            max-row-selection="1"
+                                                            class="slds-scrollable_y">
+                                                        </lightning-datatable> 
+                                                    </div>
+                                                </template>
+                                            </lightning-layout-item>
+                                        </template>
+                                        <template if:true={propietario_natural}> <!-- SÍ VEHICULO.CUENTA RT ES NATURAL -->
+                                            <div class="contenedor slds-m-around_xxx-small slds-size_2-of-2">
+                                                <div><h1 class="slds-p-around_x-small slds-text-heading_small slds-align_absolute-center">Responsable del Vehículo</h1></div>
+                                                <lightning-layout-item class="slds-p-around_xx-small slds-m-top_small slds-size_2-of-2">
+                                                    <lightning-radio-group name="RespVehiculoSiNo"
+                                                                            label="¿El propietario del vehículo es responsable del vehículo?"
+                                                                            options={optionsSiNo}
+                                                                            value={Respuesta_si_no}
+                                                                            type="radio"
+                                                                            onchange={handleChangeSiNo_prop_resp_veh}
+                                                                            required
+                                                                            lwc:ref="RespVehiculoSiNo"
+                                                                            message-when-value-missing="Seleccione una opción">
+                                                    </lightning-radio-group>
+                                                </lightning-layout-item>
+                                                <template if:false={prop_resp_veh}> <!-- SÍ SE ELIGE NO  -->
+                                                    <lightning-layout-item class="slds-p-around_xx-small slds-m-top_small slds-size_2-of-2">
+                                                        <div class="header-column ">
+                                                            <c-lookup
+                                                                    errors={errors}
+                                                                    onsearch={handleLookupSearch_Contacto}
+                                                                    onselectionchange={handleLookupSelectionChange_RespVehiculo}
+                                                                    label="Responsable de Vehículo"
+                                                                    placeholder="Seleccione un contacto"
+                                                                    is-multi-entry={isMultiEntry}
+                                                                    new-record-options={newRecordOptions}
+                                                                    required
+                                                            ></c-lookup>
+                                                        </div>
+                                                    </lightning-layout-item>
+                                                </template>
+                                            </div>                                            
+                                        </template>
+                                    </template>                                                        
+                                </lightning-layout>
+                            </template>
+                            
+                            <template if:true={responsables}>
+                                <template if:true={mostrar_wo_upd}>
+                                    <div class="contenedor slds-m-vertical_small slds-size_2-of-2 slds-align_absolute-center ">
+                                        <div><h1 class="slds-text-heading_medium slds-align_absolute-center">MENSAJE</h1></div>
+                                    </div>
+                                </template>
+                            </template>
+                        </template>                
+                    </template>
+                    <!-- SI ES DE ATENCIÓN PRIORITARIA -->
+                    <template if:true={atencion_prioritaria}>
+                        <template if:true={mostrar_wo_upd}>
+                            <div class="contenedor slds-m-vertical_small slds-size_2-of-2 slds-align_absolute-center ">
+                                <div><h1 class="slds-text-heading_medium slds-align_absolute-center">MENSAJE</h1></div>
+                            </div>
+                        </template>
+                    </template>
+                </div>                        
+            </lightning-card>
+            
+            <!-- NO ES DE ATENCIÓN PRIORITARIA MUESTRA EL BOTÓN DE GUARDAR RESPONSABLES SOLO SI ATENCIÓN ES NO PRIORITARIA -->
+            <div class="item">
+                <template if:false={mostrar_wo_upd}>
+                    <template if:false={atencion_prioritaria}>
+                        <template if:false={aviso_garantia}>
+                            <template if:false={responsables}>                                    
+                                <template if:false={asignar_resp}>
+                                    <lightning-button variant="brand" label="Registrar Responsables" onclick={handlerAsignarResponsables}></lightning-button>
+                                </template>
+                                <template if:true={asignar_resp}>
+                                    <lightning-button variant="brand" label="Registrar Responsables" disabled></lightning-button>
+                                </template>                                    
+                            </template>
+                        </template>
+                    </template>
+                </template>            
+            </div> 
+                    
+        </div> 
+    </template>
+    <!--</template>-->
+</template>

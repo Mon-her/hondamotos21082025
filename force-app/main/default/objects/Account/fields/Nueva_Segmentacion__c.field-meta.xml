@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Nueva_Segmentacion__c</fullName>
     <externalId>false</externalId>
-    <formula>IF( ISNULL(Fecha_real_de_entrega__c), &apos;Prospecto&apos;,
+    <formula>IF( ISNULL(Fecha_real_de_entrega__c), &#39;Prospecto&#39;,
 IF(TODAY()&lt;= IF(
   AND(
     MONTH( Fecha_real_de_entrega__c) = 2,
@@ -19,7 +19,7 @@ IF(TODAY()&lt;= IF(
   ),
   DATE( YEAR( Fecha_real_de_entrega__c) + 2, 3, 1),
   DATE( YEAR( Fecha_real_de_entrega__c) + 2, MONTH( Fecha_real_de_entrega__c), DAY( Fecha_real_de_entrega__c) )
-),&apos;Comprador entre 0 y 2 años&apos;,
+),&#39;Comprador entre 0 y 2 años&#39;,
 IF(TODAY()&lt;= IF(
   AND(
     MONTH( Fecha_real_de_entrega__c) = 2,
@@ -36,7 +36,7 @@ IF(TODAY()&lt;= IF(
   ),
   DATE( YEAR( Fecha_real_de_entrega__c) + 7, 3, 1),
   DATE( YEAR( Fecha_real_de_entrega__c) + 7, MONTH( Fecha_real_de_entrega__c), DAY( Fecha_real_de_entrega__c) )
-),&apos;Cliente potencial&apos;,&apos;Cliente antiguo&apos;)
+),&#39;Cliente potencial&#39;,&#39;Cliente antiguo&#39;)
 )
 )</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>

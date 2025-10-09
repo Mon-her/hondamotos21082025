@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Posee_vehiculo_de_otra_marca__c</fullName>
+    <externalId>false</externalId>
     <label>¿Posee vehículo de otra marca?</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Desea_recibir_informacion_al_movil__c</fullName>
+    <externalId>false</externalId>
     <label>¿Desea recibir información al móvil?</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

@@ -1,0 +1,29 @@
+/* Making beautiful or at least more functional for small devices */
+.table-container {
+    height: 400px;
+    overflow-y: auto;
+    margin: 1rem 0;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+    .slds-col {
+        width: 100%;
+    }
+    
+    .table-container {
+        height: 300px;
+    }
+    
+    .slds-table thead th,
+    .slds-table tbody td {
+        padding: 0.25rem;
+        font-size: 0.75rem;
+    }
+    
+    .slds-text-heading_small {
+        font-size: 1rem;
+    }
+}

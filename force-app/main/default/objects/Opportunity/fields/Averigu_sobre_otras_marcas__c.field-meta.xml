@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Averigu_sobre_otras_marcas__c</fullName>
+    <externalId>false</externalId>
     <label>¿Averiguó sobre otras marcas?</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

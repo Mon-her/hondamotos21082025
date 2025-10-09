@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Cant_Grupos_Compradores__c</fullName>
+    <externalId>false</externalId>
     <label>Cant Grupos Compradores</label>
     <summaryForeignKey>BuyerAccount.BuyerId</summaryForeignKey>
     <summaryOperation>count</summaryOperation>

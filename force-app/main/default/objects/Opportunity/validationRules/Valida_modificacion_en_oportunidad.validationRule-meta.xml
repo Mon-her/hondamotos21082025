@@ -7,7 +7,7 @@
                
 		NOT(CONTAINS($Profile.Name,&quot;Integraciones&quot;)),
 		NOT(ISNEW()),
-		NOT(AND(TEXT(StageName )==&apos;Perdida&apos;,
+		NOT(AND(TEXT(StageName )==&#39;Perdida&#39;,
 		ISCHANGED(StageName))),
 		GTAO_PedidoEnviadoSAP__c ==false,
                 $User.GTAO_ByPassValidationRules__c ==false		

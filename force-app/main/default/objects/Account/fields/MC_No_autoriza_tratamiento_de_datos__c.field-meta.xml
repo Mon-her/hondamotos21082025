@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>MC_No_autoriza_tratamiento_de_datos__c</fullName>
     <defaultValue>false</defaultValue>
+    <externalId>false</externalId>
     <label>No autoriza tratamiento de datos</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>true</trackHistory>

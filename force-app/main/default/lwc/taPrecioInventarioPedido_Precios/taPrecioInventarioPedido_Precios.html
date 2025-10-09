@@ -1,0 +1,25 @@
+<!-- CHG-028 | Muestra estado/diagnóstico de la corrida de precios -->
+<template>
+    <div class="pad">
+        <template if:true={loading}>
+            <lightning-spinner alternative-text="Calculando precios..." size="small"></lightning-spinner>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="mt slds-text-color_error">
+                <lightning-formatted-text value={errorMessage}></lightning-formatted-text>
+            </div>
+        </template>
+
+        <template if:true={showDiag}>
+            <div class="mt slds-box slds-theme_alert-texture">
+                <div><strong>Status:</strong> <lightning-formatted-text value={statusCode}></lightning-formatted-text> — <lightning-formatted-text value={statusMessage}></lightning-formatted-text></div>
+                <template if:true={updatedCount}>
+                    <div class="mt"><strong>Líneas actualizadas:</strong> <lightning-formatted-number value={updatedCount}></lightning-formatted-number></div>
+                </template>
+                <div class="mt"><strong>raw result:</strong></div>
+                <pre style="white-space:pre-wrap; max-height:18rem; overflow:auto;">{rawResult}</pre>
+            </div>
+        </template>
+    </div>
+</template>

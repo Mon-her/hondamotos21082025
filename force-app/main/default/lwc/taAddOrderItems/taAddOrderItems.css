@@ -1,0 +1,56 @@
+/* Making beautiful or at least more functional for small devices */
+/*.slds-card {
+    min-height: 100vh;
+}
+*/
+/* Fixed height table container with scroll */
+.table-container {
+    height: 400px; /* Fixed height was 500*/
+    overflow-y: auto; /* Vertical scroll */
+    margin: 1rem 0;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+}
+
+/* Filter section */
+.slds-grid.slds-wrap.slds-gutters {
+    margin-bottom: 1rem;
+}
+
+/* Error styling for cells */
+.slds-cell-edit.slds-has-error {
+    background-color: #fafafa;
+    border-color: #c23934;
+    box-shadow: #c23934 0 0 0 1px inset;
+}
+
+.slds-cell-edit.slds-has-error input {
+    color: #c23934;
+}
+
+/* Product count label */
+.slds-text-title_bold {
+    font-weight: bold;
+    color: #032d60;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+    .slds-col {
+        width: 100%;
+    }
+    
+    .table-container {
+        height: 300px; /* Smaller height for mobile */
+    }
+    
+    .slds-table thead th,
+    .slds-table tbody td {
+        padding: 0.25rem;
+        font-size: 0.75rem;
+    }
+    
+    .slds-text-heading_small {
+        font-size: 1rem;
+    }
+}

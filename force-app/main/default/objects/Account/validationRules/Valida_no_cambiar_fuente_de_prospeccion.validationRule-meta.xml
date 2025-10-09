@@ -6,9 +6,9 @@
     <errorConditionFormula>AND 
 ( 
     AND(
-        NOT contains(&apos;Administrador del sistema&apos;,$Profile.Name),
-        NOT contains(&apos;System Administrator&apos;,$Profile.Name),
-        NOT contains(&apos;Administrador del sistema autos&apos;,$Profile.Name)
+        NOT contains(&#39;Administrador del sistema&#39;,$Profile.Name),
+        NOT contains(&#39;System Administrator&#39;,$Profile.Name),
+        NOT contains(&#39;Administrador del sistema autos&#39;,$Profile.Name)
     ),
     ISCHANGED( AccountSource), 
     PRIORVALUE(AccountSource)&lt;&gt;NULL, 
@@ -16,7 +16,7 @@
         NOT ISBLANK(TEXT(AccountSource)), 
         NOT ISNULL(TEXT(AccountSource)) 
     ), 
-    $Profile.Name &lt;&gt; &apos;Integraciones&apos; 
+    $Profile.Name &lt;&gt; &#39;Integraciones&#39; 
 )</errorConditionFormula>
     <errorMessage>No se permite cambiar la fuente de prospección.</errorMessage>
 </ValidationRule>

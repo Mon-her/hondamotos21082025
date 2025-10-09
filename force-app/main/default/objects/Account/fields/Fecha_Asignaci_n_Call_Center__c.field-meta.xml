@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Fecha_Asignaci_n_Call_Center__c</fullName>
     <description>Fecha de re asignación del Lead por el call center</description>
+    <externalId>false</externalId>
     <label>Fecha Asignación Call Center</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Clients</label>
+    <protected>false</protected>
+    <values>
+        <field>fan_Recipients__c</field>
+        <value xsi:type="xsd:string">jhburitica@fanalca.com
+chardin.delacruz-ventura@viseo.com</value>
+    </values>
+    <values>
+        <field>fan_ReportHeader__c</field>
+        <value xsi:type="xsd:string">Estado de la carga</value>
+    </values>
+    <values>
+        <field>fan_SendReport__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>fan_SenderDisplayName__c</field>
+        <value xsi:type="xsd:string">Cargador de Clientes B2B</value>
+    </values>
+</CustomMetadata>

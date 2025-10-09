@@ -3,6 +3,7 @@
     <fullName>SO_Referidor_Cuenta__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <description>Este campo es para asociar el REFERIDOR si la fuente de prospeccion es Referido</description>
+    <externalId>false</externalId>
     <inlineHelpText>Este campo es para asociar el REFERIDOR si la fuente de prospeccion es Referido</inlineHelpText>
     <label>Referidor</label>
     <referenceTo>Account</referenceTo>

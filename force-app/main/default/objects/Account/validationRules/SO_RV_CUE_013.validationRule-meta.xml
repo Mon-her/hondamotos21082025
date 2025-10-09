@@ -5,7 +5,7 @@
     <description>El nombre de la cuenta debe contener letras, número y ser mayor a 2 en cantidad de caracteres.
 SO_RV_CUE_013</description>
     <errorConditionFormula>AND(
-!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &apos;HOLA&apos;),$User.Id),
+!contains(BLANKVALUE($Setup.ReasignacionMasiva__c.Id_Usuario__c, &#39;HOLA&#39;),$User.Id),
 $User.AO_BypassApex__c = false, 
 LEN( FirstName )&lt;3,
 OR( LEN( Name )&lt;3 ,
